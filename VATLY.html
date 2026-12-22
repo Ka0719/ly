@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Vật Lí 12 — Chương I & II (249 Câu)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #526277;
+      --border: #dce4f0;
+      --primary: #1d4ed8;
+      --primary-soft: #e8f1ff;
+      --primary-hover: #1e40af;
+      --star: #eab308;
+      --star-bg: #fefce8;
+      --star-border: #fde047;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162032;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: #1e3a8a44;
+      --primary-hover: #93c5fd;
+      --star: #facc15;
+      --star-bg: #42200666;
+      --star-border: #a16207;
+      --success: #4ade80;
+      --success-bg: #14532d66;
+      --danger: #f87171;
+      --danger-bg: #7f1d1d66;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff;
+      font-weight: 800; padding: 7px 12px; border-radius: 10px; font-size: 13px;
+    }
+    .brand-title h1 { font-size: 16.5px; line-height: 1.25; }
+    .brand-title span { font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--primary); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-warning { background: #d97706; color: #fff; border-color: #d97706; }
+    .btn-warning:hover { background: #b45309; }
+    .btn-danger { color: var(--danger); border-color: var(--danger); background: transparent; }
+    .btn-danger:hover { background: var(--danger-bg); }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px; margin: 18px auto; padding: 0 16px 60px;
+      display: grid; grid-template-columns: 295px minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+
+    .sidebar {
+      position: sticky; top: 74px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2);
+      padding: 4px; border-radius: 9px; border: 1px solid var(--border); gap: 4px;
+    }
+    .mode-btn {
+      padding: 7px 8px; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; background: transparent; color: var(--muted);
+    }
+    .mode-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .progress-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 6px 0 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); width: 0%; transition: width 0.3s ease; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 5px; }
+    .nav-item {
+      text-align: left; padding: 9px 12px; border-radius: 9px; border: 1px solid transparent;
+      background: transparent; color: var(--text); cursor: pointer; font-size: 13.5px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; transition: all 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .nav-badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--border); color: var(--muted); }
+    .nav-item.active .nav-badge { background: var(--primary); color: #fff; }
+
+    /* Main Area */
+    .main-area { min-width: 0; }
+
+    .formula-drawer {
+      display: none; background: var(--surface); border: 1.5px solid var(--primary);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .formula-drawer.show { display: block; }
+    .formula-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .f-card {
+      background: var(--primary-soft); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; font-size: 13px; line-height: 1.7;
+    }
+
+    .toolbar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill.pill-star.active { background: #ca8a04; border-color: #ca8a04; color: #fff; }
+    .pill.pill-wrong.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Dedicated Starred Reset Panel */
+    .star-panel {
+      display: none; background: var(--star-bg); border: 1.5px solid var(--star-border);
+      border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .star-panel.show { display: flex; }
+
+    .exam-banner {
+      display: none; background: var(--surface); border: 2px solid var(--primary);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .exam-banner.show { display: block; }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .q-card.correct-card { border-left: 4px solid var(--success); }
+    .q-card.wrong-card { border-left: 4px solid var(--danger); }
+    .q-card.starred-card { box-shadow: 0 0 0 1px var(--star-border), var(--shadow); }
+
+    .q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-num { font-weight: 800; color: var(--primary); font-size: 14px; }
+    .q-tag { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+
+    .star-btn {
+      background: transparent; border: 1px solid var(--border); border-radius: 8px;
+      cursor: pointer; font-size: 15px; padding: 3px 9px; color: var(--muted); transition: all 0.15s;
+    }
+    .star-btn.starred {
+      background: var(--star-bg); border-color: var(--star-border); color: #ca8a04; font-weight: 700;
+    }
+
+    .q-text { font-size: 15px; margin-bottom: 12px; font-weight: 500; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .option-btn {
+      text-align: left; padding: 10px 13px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 14px;
+      display: flex; align-items: baseline; gap: 7px; transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .option-btn.opt-correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--success); font-weight: 700; }
+    .option-btn.opt-wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; color: var(--danger); font-weight: 700; }
+
+    .badge-status { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+    .status-ok { background: var(--success-bg); color: var(--success); }
+    .status-bad { background: var(--danger-bg); color: var(--danger); }
+
+    .exp-box {
+      margin-top: 11px; padding: 10px 13px; border-radius: 9px;
+      background: var(--primary-soft); border-left: 4px solid var(--primary); font-size: 13.5px; display: none;
+    }
+    .exp-box.show { display: block; }
+
+    .section-divider {
+      background: linear-gradient(135deg, #1e40af, #0284c7); color: #fff;
+      padding: 12px 18px; border-radius: var(--radius); margin: 16px 0 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .section-divider:first-child { margin-top: 0; }
+
+    @media (max-width: 900px) {
+      .layout, .formula-grid, .options-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">VẬT LÍ 12</div>
+      <div class="brand-title">
+        <h1>Trắc Nghiệm Vật Lí 12 — Chương I & II (249 Câu)</h1>
+        <span>Làm sai tự đánh dấu sao ★ • Xóa tiến độ riêng các câu đánh dấu sao</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="document.getElementById('formulaDrawer').classList.toggle('show')">📐 Tóm tắt công thức</button>
+      <button class="btn" id="themeToggle">🌙 Giao diện</button>
+      <button class="btn btn-danger" id="resetAllBtn">↺ Xóa toàn bộ bài</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:5px;">Chế độ làm bài</div>
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="practice">📖 Ôn tập</button>
+          <button class="mode-btn" data-mode="exam">📝 Thi thử</button>
+        </div>
+        <div id="modeHint" style="font-size:12px;color:var(--muted);margin-top:6px;">
+          Chọn đáp án để chấm ngay. Câu làm sai sẽ tự động được đánh dấu sao (★).
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-row"><span>Tiến độ đã làm</span><strong id="statDone">0 / 249</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+        <div class="stat-row"><span>Đúng / Sai</span><span><b style="color:var(--success)" id="statRight">0</b> / <b style="color:var(--danger)" id="statWrong">0</b></span></div>
+        <div class="stat-row"><span>Câu đánh dấu sao</span><strong style="color:#ca8a04" id="statStar">0 ★</strong></div>
+        <div class="stat-row" style="margin-bottom:0"><span>Điểm (Thang 10)</span><strong style="color:var(--primary)" id="statScore">0.00 đ</strong></div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:5px;">Chọn chương</div>
+        <div class="nav-list" id="chapterNav">
+          <button class="nav-item active" data-ch="all"><span>📚 Tất cả 2 chương</span><span class="nav-badge" id="nb-all">0/249</span></button>
+          <button class="nav-item" data-ch="1"><span>🔥 Ch.I: Vật lí nhiệt</span><span class="nav-badge" id="nb-1">0/199</span></button>
+          <button class="nav-item" data-ch="2"><span>💨 Ch.II: Khí lí tưởng</span><span class="nav-badge" id="nb-2">0/50</span></button>
+        </div>
+      </div>
+
+      <button class="btn btn-success" id="submitExamBtn" style="width:100%;justify-content:center;padding:10px;">
+        ✅ Nộp bài & Chấm điểm
+      </button>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- Formula Cheat Sheet -->
+      <div class="formula-drawer" id="formulaDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:var(--primary);font-size:15px;">📐 Công thức trọng tâm Vật lí 12 — Chương I & II</strong>
+          <button class="btn btn-sm" onclick="document.getElementById('formulaDrawer').classList.remove('show')">Đóng ✕</button>
+        </div>
+        <div class="formula-grid">
+          <div class="f-card">
+            <b>🔥 Chương I – Vật lí nhiệt:</b><br>
+            • Thang Kelvin: <b>T(K) = t(°C) + 273,15</b> | t(°F) = 1,8t(°C) + 32<br>
+            • Nguyên lí I NĐLH: <b>ΔU = A + Q</b> (Nhận > 0, Truyền/Sinh < 0)<br>
+            • Thu/tỏa nhiệt: <b>Q = m·c·ΔT</b> (Đơn vị c: J/kg.K)<br>
+            • Nóng chảy: <b>Q = m·λ</b> | Hóa hơi: <b>Q = m·L</b> (J/kg)<br>
+            • Thực hành nhiệt điện: <b>W = U·I·t</b>
+          </div>
+          <div class="f-card">
+            <b>💨 Chương II – Khí lí tưởng:</b><br>
+            • Đẳng nhiệt (Boyle): <b>p₁V₁ = p₂V₂</b> (hyperbol trong p–V)<br>
+            • Đẳng áp (Charles): <b>V₁/T₁ = V₂/T₂</b> | Đẳng tích: <b>p₁/T₁ = p₂/T₂</b><br>
+            • PT trạng thái: <b>pV / T = const</b> | Clapeyron: <b>pV = nRT</b><br>
+            • Hằng số: <b>R ≈ 8,31 J/(mol.K)</b> | N_A = 6,02·10²³ | k = 1,38·10⁻²³ J/K<br>
+            • Động năng tịnh tiến TB: <b>E_đ = (3/2)kT</b> (tỉ lệ thuận với T)
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Summary Banner -->
+      <div class="exam-banner" id="examBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-size:12.5px;color:var(--muted);font-weight:700;">KẾT QUẢ BÀI THI</div>
+            <div id="examScoreBig" style="font-size:24px;font-weight:800;color:var(--primary)"></div>
+            <div id="examDetail" style="font-size:13.5px;margin-top:3px;"></div>
+          </div>
+          <button class="btn btn-warning" id="goStarBtn">⭐ Ôn lại các câu đánh dấu sao</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input type="text" class="search-input" id="searchInput" placeholder="🔍 Tìm theo số câu (VD: Câu 45) hoặc từ khóa (VD: nhiệt dung riêng, Boyle)..." />
+        </div>
+        <div class="pill-tabs" id="statusFilters">
+          <button class="pill active" data-status="all">Tất cả</button>
+          <button class="pill" data-status="unanswered">Chưa làm</button>
+          <button class="pill" data-status="correct">✅ Làm đúng</button>
+          <button class="pill pill-wrong" data-status="wrong">❌ Làm sai</button>
+          <button class="pill pill-star" data-status="starred" id="starFilterPill">⭐ Đánh dấu sao (0)</button>
+        </div>
+      </div>
+
+      <!-- Starred Questions Control Panel -->
+      <div class="star-panel" id="starPanel">
+        <div>
+          <strong style="color:#92400e;font-size:14.5px;" id="starPanelTitle">⭐ Danh sách câu đánh dấu sao (bao gồm các câu làm sai)</strong>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+            Xóa tiến độ chỉ áp dụng cho các câu có dấu sao ★; các câu khác vẫn giữ nguyên tiến độ.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-warning" id="resetStarProgressBtn">↺ Xóa tiến độ các câu đánh dấu sao</button>
+          <button class="btn" id="unstarCorrectBtn">☆ Bỏ sao các câu đã làm đúng</button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questionsContainer"></div>
+    </main>
+  </div>
+
+<script>
+const QUESTIONS = [
+  // ==================== CHƯƠNG I – VẬT LÍ NHIỆT (CÂU 1 → 110) ====================
+  { id:"c1_1", ch:1, num:1, q:"Tại sao khi chế biến món chiên, nhiệt độ của dầu có thể cao hơn nhiều so với nước sôi?", opts:["Do nhiệt độ sôi của dầu cao hơn nhiều so với nhiệt độ sôi của nước.","Do dầu toả nhiệt mạnh hơn.","Do dầu không bay hơi.","Do dầu có nhiệt dung riêng lớn hơn nước."], ans:0, exp:"Dầu ăn có nhiệt độ sôi rất cao (thường trên 200°C), cao hơn nhiều so với 100°C của nước." },
+  { id:"c1_2", ch:1, num:2, q:"Đơn vị J/kg.K có thể viết lại tương đương là:", opts:["J/kg.°C","kg.K/J","W/m.K","J.kg/K"], ans:0, exp:"Vì độ biến thiên 1 K bằng độ biến thiên 1 °C nên J/(kg.K) tương đương J/(kg.°C)." },
+  { id:"c1_3", ch:1, num:3, q:"Sự bay hơi diễn ra ở điều kiện nào?", opts:["Chỉ khi cung cấp nguồn nhiệt mạnh.","Chỉ khi nhiệt độ đạt nhiệt độ sôi.","Chỉ khi có gió thổi trên mặt thoáng.","Ở mọi nhiệt độ của chất lỏng."], ans:3, exp:"Sự bay hơi xảy ra ở mặt thoáng chất lỏng tại mọi nhiệt độ." },
+  { id:"c1_4", ch:1, num:4, q:"Lực tương tác giữa các phân tử (lực hút và lực đẩy) mạnh nhất ở thể nào?", opts:["Thể rắn","Thể khí","Thể lỏng","Plasma"], ans:0, exp:"Ở thể rắn, các phân tử ở rất gần nhau nên lực tương tác mạnh nhất." },
+  { id:"c1_5", ch:1, num:5, q:"Điểm khác biệt lớn nhất của nội năng khí lí tưởng so với khí thực là:", opts:["Khí lí tưởng có nội năng lớn hơn.","Khí lí tưởng có nội năng không đổi.","Khí lí tưởng không có động năng.","Khí lí tưởng bỏ qua thế năng tương tác giữa các phân tử."], ans:3, exp:"Khí lí tưởng bỏ qua lực tương tác khi chưa va chạm nên thế năng tương tác bằng 0." },
+  { id:"c1_6", ch:1, num:6, q:"Tại sao khi trời nắng nóng, mặt đường nhựa thường có những vệt đen bóng chảy ra?", opts:["Do lốp xe cọ xát sinh nhiệt.","Do nhựa đường hấp thụ ánh sáng.","Nhựa đường là chất rắn vô định hình, nó mềm dần và chảy lỏng khi nhiệt độ tăng.","Do nhựa đường chứa nhiều nước."], ans:2, exp:"Nhựa đường là chất rắn vô định hình, không có nhiệt độ nóng chảy xác định mà mềm dần khi đun nóng." },
+  { id:"c1_7", ch:1, num:7, q:"Nội năng của khí lí tưởng thực chất là:", opts:["Tổng thế năng của các phân tử khí.","Hiệu số giữa động năng và thế năng.","Tổng động năng của các phân tử khí.","Tổng nhiệt năng và cơ năng của bình chứa."], ans:2, exp:"Vì bỏ qua thế năng tương tác nên nội năng khí lí tưởng chỉ gồm tổng động năng của các phân tử." },
+  { id:"c1_8", ch:1, num:8, q:"Trong thí nghiệm xác định nhiệt dung riêng, nếu ta không khuấy nước thì sai số xảy ra là do:", opts:["Nước sẽ không nóng lên.","Nhiệt độ tại các vị trí trong nước không đồng đều, dẫn đến kết quả nhiệt kế không đại diện cho cả khối nước.","Điện trở của dây đốt bị thay đổi.","Nhiệt kế bị hỏng."], ans:1, exp:"Không khuấy làm nhiệt độ trong nước phân bố không đều." },
+  { id:"c1_9", ch:1, num:9, q:"Khi một chất khí nhận nhiệt và dãn nở thực hiện công, hệ thức đúng là:", opts:["ΔU = Q + A (với Q < 0, A < 0)","ΔU = Q + A (với Q < 0, A > 0)","ΔU = Q + A (với Q > 0, A < 0)","ΔU = Q + A (với Q > 0, A > 0)"], ans:2, exp:"Nhận nhiệt (Q > 0), thực hiện công (A < 0)." },
+  { id:"c1_10", ch:1, num:10, q:"Trong mô hình động học phân tử, các phân tử chất khí chuyển động như thế nào?", opts:["Chuyển động theo các quỹ đạo hình tròn xác định.","Chuyển động xung quanh các vị trí cân bằng cố định.","Chuyển động hỗn loạn quanh các vị trí cân bằng thay đổi.","Chuyển động hỗn loạn, không ngừng, chỉ va chạm mới thay đổi hướng."], ans:3, exp:"Phân tử khí chuyển động hỗn loạn, không ngừng." },
+  { id:"c1_11", ch:1, num:11, q:"Hiện tượng \"sương muối\" gây hại cho cây trồng thực chất là:", opts:["Do nhựa cây tiết ra.","Hơi nước ngưng kết trực tiếp thành các tinh thể băng nhỏ trên lá khi nhiệt độ giảm cực thấp.","Nước tưới cây bị mặn.","Muối từ biển bay vào."], ans:1, exp:"Hơi nước ngưng kết thành tinh thể băng trên bề mặt lá." },
+  { id:"c1_12", ch:1, num:12, q:"Sự bay hơi diễn ra nhanh hơn khi:", opts:["Tăng áp suất khí quyển trên mặt thoáng.","Tăng diện tích mặt thoáng chất lỏng.","Giảm nhiệt độ chất lỏng.","Giảm tốc độ gió trên mặt thoáng."], ans:1, exp:"Tăng nhiệt độ, tăng diện tích mặt thoáng, tăng tốc độ gió giúp bay hơi nhanh hơn." },
+  { id:"c1_13", ch:1, num:13, q:"Hiện tượng sương mù hình thành vào buổi sáng sớm là do:", opts:["Sự nóng chảy","Sự ngưng tụ","Sự thăng hoa","Sự bay hơi"], ans:1, exp:"Hơi nước trong không khí lạnh đi và ngưng tụ thành các giọt nước nhỏ li ti." },
+  { id:"c1_14", ch:1, num:14, q:"Trong thực tế, để xác định nhiệt độ của các vì sao ở rất xa, các nhà khoa học dựa vào:", opts:["Dùng nhiệt kế khổng lồ.","Việc phóng tàu vũ trụ đến đó.","Đo khoảng cách từ Trái Đất đến đó.","Phân tích quang phổ và bức xạ nhiệt của chúng."], ans:3, exp:"Dựa vào quang phổ và bức xạ nhiệt phát ra từ ngôi sao." },
+  { id:"c1_15", ch:1, num:15, q:"Nhiệt lượng kế trong các thí nghiệm vật lí nhiệt có vai trò chính là:", opts:["Để hạn chế tối đa sự trao đổi nhiệt với môi trường ngoài.","Để khuấy đều chất lỏng.","Để đo nhiệt độ.","Để đun nóng chất lỏng."], ans:0, exp:"Nhiệt lượng kế cách nhiệt để hạn chế trao đổi nhiệt với môi trường." },
+  { id:"c1_16", ch:1, num:16, q:"Trong quá trình chuyển thể từ lỏng sang khí ở nhiệt độ sôi, năng lượng cung cấp chủ yếu dùng để:", opts:["Thắng lực liên kết giữa các phân tử (tăng thế năng phân tử).","Tăng động năng của các phân tử.","Làm tăng nhiệt độ của hơi nước.","Làm giảm thể tích của hệ thống."], ans:0, exp:"Trong quá trình sôi nhiệt độ không đổi (động năng TB không đổi), nhiệt cung cấp dùng thắng lực liên kết (tăng thế năng)." },
+  { id:"c1_17", ch:1, num:17, q:"Khi làm thí nghiệm đo nhiệt dung riêng, nếu dòng điện cung cấp không ổn định sẽ dẫn đến:", opts:["Khối lượng nước bị thay đổi.","Nước không thể sôi.","Sai số trong việc tính toán nhiệt lượng (W = UIt), dẫn đến kết quả c không chính xác.","Nhiệt kế bị hỏng ngay lập tức."], ans:2, exp:"Dòng điện không ổn định làm công thức W = UIt bị sai lệch." },
+  { id:"c1_18", ch:1, num:18, q:"\"Nhiệt năng\" và \"Nội năng\" khác nhau như thế nào?", opts:["Là một, không có gì khác.","Nhiệt năng là một phần của nội năng (động năng nhiệt).","Nội năng chỉ có ở vật nóng, nhiệt năng có ở mọi vật.","Nhiệt năng có thể đo bằng nhiệt kế, nội năng thì không."], ans:1, exp:"Nội năng gồm động năng chuyển động nhiệt (nhiệt năng) và thế năng tương tác." },
+  { id:"c1_19", ch:1, num:19, q:"Nguyên lí không của Nhiệt động lực học phát biểu rằng:", opts:["Nhiệt không thể tự truyền từ vật lạnh sang vật nóng.","Nội năng của một hệ cô lập là không đổi.","Mọi vật đều có nội năng.","Nếu hai vật A và B cùng cân bằng nhiệt với vật C thì A và B cân bằng nhiệt với nhau."], ans:3, exp:"Nguyên lí 0 về trạng thái cân bằng nhiệt." },
+  { id:"c1_20", ch:1, num:20, q:"Nhiệt dung riêng của nước là 4200 J/kg.K, của đồng là 380 J/kg.K. Nếu cung cấp cùng một nhiệt lượng cho cùng một khối lượng nước và đồng thì:", opts:["Hai chất tăng nhiệt độ như nhau.","Nước tăng nhiệt độ nhiều hơn đồng.","Đồng tăng nhiệt độ nhiều hơn nước.","Đồng nóng chảy trước nước."], ans:2, exp:"ΔT = Q/(mc) → c càng nhỏ thì ΔT càng lớn." },
+  { id:"c1_21", ch:1, num:21, q:"Công của hệ trong nhiệt động lực học có thể được xác định thông qua sự thay đổi của:", opts:["Thể tích","Khối lượng","Áp suất","Nhiệt độ"], ans:0, exp:"Công cơ học gắn với sự thay đổi thể tích (dãn nở hoặc nén)." },
+  { id:"c1_22", ch:1, num:22, q:"Trong thí nghiệm Brown, nếu ta dùng kính hiển vi có độ phóng đại lớn hơn để quan sát thì:", opts:["Ta vẫn thấy các hạt phấn hoa chuyển động hỗn loạn.","Các hạt phấn hoa chuyển động theo quỹ đạo tròn.","Ta thấy các phân tử nước bằng mắt thường.","Các hạt phấn hoa sẽ đứng yên."], ans:0, exp:"Chuyển động Brown của các hạt phấn hoa vẫn là chuyển động hỗn loạn." },
+  { id:"c1_23", ch:1, num:23, q:"Một miếng đồng và một miếng nhôm có cùng khối lượng. Để tăng cùng một lượng nhiệt độ, miếng nào cần nhiều nhiệt lượng hơn? (Biết c_nhôm > c_đồng)", opts:["Hai miếng cần nhiệt lượng như nhau.","Miếng đồng.","Miếng nhôm.","Tuỳ thuộc vào hình dạng của chúng."], ans:2, exp:"Q = mcΔT → c_nhôm lớn hơn nên cần nhiều nhiệt lượng hơn." },
+  { id:"c1_24", ch:1, num:24, q:"Trong quá trình truyền nhiệt, phần năng lượng trao đổi giữa hai vật được gọi là gì?", opts:["Công cơ học","Động năng","Công suất","Nhiệt lượng"], ans:3, exp:"Nhiệt lượng là phần nội năng truyền đi trong quá trình truyền nhiệt." },
+  { id:"c1_25", ch:1, num:25, q:"Mức nhiệt độ 30 °C tương ứng với bao nhiêu độ Kelvin (lấy gần đúng)?", opts:["-243 K","243 K","30 K","303 K"], ans:3, exp:"T = 30 + 273 = 303 K." },
+  { id:"c1_26", ch:1, num:26, q:"Khi quan sát các phân tử chất lỏng qua mô hình mô phỏng, ta thấy các phân tử:", opts:["Luôn giữ khoảng cách cố định.","Chuyển động nhanh như phân tử chất khí.","Chỉ chuyển động theo phương thẳng đứng.","Luôn đổi chỗ cho nhau sau một khoảng thời gian ngắn."], ans:3, exp:"Phân tử chất lỏng dao động quanh vị trí cân bằng và đổi chỗ sau thời gian ngắn." },
+  { id:"c1_27", ch:1, num:27, q:"Nội năng của một lượng khí lí tưởng chỉ phụ thuộc vào yếu tố nào?", opts:["Khối lượng","Thể tích","Nhiệt độ","Áp suất"], ans:2, exp:"Nội năng khí lí tưởng chỉ phụ thuộc vào nhiệt độ (và số mol)." },
+  { id:"c1_28", ch:1, num:28, q:"Một hệ kín không trao đổi nhiệt với môi trường được gọi là hệ:", opts:["Hệ chuyển thể.","Hệ cô lập về nhiệt (hệ đoạn nhiệt).","Hệ hở.","Hệ đẳng nhiệt."], ans:1, exp:"Hệ đoạn nhiệt (cô lập về nhiệt)." },
+  { id:"c1_29", ch:1, num:29, q:"Tại sao các tinh thể muối ăn thường có hình lập phương?", opts:["Do con người mài giũa.","Do sự ngẫu nhiên của tự nhiên.","Do nước biển có hình dạng đó.","Do các ion Na⁺ và Cl⁻ sắp xếp theo một trật tự hình học xác định trong mạng tinh thể."], ans:3, exp:"Cấu trúc mạng tinh thể lập phương tâm diện của Na⁺ và Cl⁻." },
+  { id:"c1_30", ch:1, num:30, q:"Nhiệt dung riêng (c) của một chất là nhiệt lượng cần cung cấp để:", opts:["Toàn bộ khối chất tăng thêm 1 độ C.","Toàn bộ khối chất nóng chảy hoàn toàn.","1 kg chất đó tăng thêm 1 độ C (hoặc 1 K).","1 kg chất đó nóng chảy hoàn toàn."], ans:2, exp:"Định nghĩa nhiệt dung riêng." },
+  { id:"c1_31", ch:1, num:31, q:"Cấu trúc đa tinh thể được tạo thành từ:", opts:["Các phân tử không có trật tự.","Một tinh thể khổng lồ duy nhất.","Rất nhiều tinh thể nhỏ sắp xếp hỗn độn.","Các hạt phấn hoa."], ans:2, exp:"Đa tinh thể gồm nhiều đơn tinh thể nhỏ liên kết hỗn độn." },
+  { id:"c1_32", ch:1, num:32, q:"Một vật có nhiệt dung riêng là 460 J/kg.K. Con số này có nghĩa là:", opts:["Khi 1 kg chất đó giảm 1 K, nó thu vào 460 J.","460 kg chất đó cần 1 J để tăng 1 K.","Để 1 kg chất đó tăng thêm 1 K cần cung cấp nhiệt lượng 460 J.","Ở nhiệt độ phòng, vật đó luôn có năng lượng 460 J."], ans:2, exp:"Ý nghĩa của nhiệt dung riêng." },
+  { id:"c1_33", ch:1, num:33, q:"Trong bài thực hành đo nhiệt dung riêng bằng nguồn điện, năng lượng toả ra từ dây điện trở được tính bằng công thức nào?", opts:["W = I².t","W = UIt","W = UI/t","W = U/I"], ans:1, exp:"W = UIt." },
+  { id:"c1_34", ch:1, num:34, q:"Quá trình truyền nhiệt giữa hai vật tiếp xúc nhau sẽ kết thúc khi nào?", opts:["Khi hai vật cùng thể tích.","Khi nhiệt lượng hai vật bằng nhau.","Khi khối lượng hai vật bằng nhau.","Khi hai vật có cùng nhiệt độ."], ans:3, exp:"Khi đạt trạng thái cân bằng nhiệt (cùng nhiệt độ)." },
+  { id:"c1_35", ch:1, num:35, q:"Quá trình một chất chuyển trực tiếp từ thể rắn sang thể khí (hơi) gọi là gì?", opts:["Sự ngưng kết","Sự hoá hơi","Sự thăng hoa","Sự ngưng tụ"], ans:2, exp:"Sự thăng hoa." },
+  { id:"c1_36", ch:1, num:36, q:"Công thức ΔU = A + Q được gọi là:", opts:["Nguyên lí thứ nhất của nhiệt động lực học.","Nguyên lí thứ hai của nhiệt động lực học.","Định luật vạn vật hấp dẫn.","Định luật bảo toàn khối lượng."], ans:0, exp:"Nguyên lí I Nhiệt động lực học." },
+  { id:"c1_37", ch:1, num:37, q:"Nhiệt lượng mà vật toả ra môi trường khi hạ nhiệt độ phụ thuộc vào:", opts:["Nhiệt dung riêng của vật.","Độ giảm nhiệt độ.","Khối lượng vật.","Cả 3 yếu tố trên."], ans:3, exp:"Q = m·c·ΔT phụ thuộc cả m, c và ΔT." },
+  { id:"c1_38", ch:1, num:38, q:"Trong quá trình làm lạnh chất lỏng để đông đặc, nội năng của hệ sẽ:", opts:["Giảm do nhiệt lượng toả ra môi trường.","Không đổi vì nhiệt độ không đổi.","Tăng rồi giảm.","Tăng do các phân tử sắp xếp lại."], ans:0, exp:"Hệ tỏa nhiệt ra môi trường (Q < 0) nên nội năng giảm." },
+  { id:"c1_39", ch:1, num:39, q:"Một khối khí thực hiện một chu trình kín (trạng thái cuối trùng với trạng thái đầu). Kết luận nào sau đây ĐÚNG?", opts:["Q = 0","ΔU = 0","A = 0","ΔU = A"], ans:1, exp:"Nội năng là hàm trạng thái, chu trình kín có T_cuối = T_đầu nên ΔU = 0." },
+  { id:"c1_40", ch:1, num:40, q:"Tại sao khi mở nắp chai nước ngọt có gas, ta thường thấy một làn \"khói\" mỏng ở miệng chai?", opts:["Do phản ứng hoá học giữa nước và không khí.","Khí dãn nở sinh công làm nội năng giảm, nhiệt độ hạ thấp khiến hơi nước xung quanh ngưng tụ.","Do khí gas bị cháy.","Do bụi từ bên ngoài bay vào."], ans:1, exp:"Khí dãn nở nhanh sinh công, nội năng giảm → nhiệt độ hạ → hơi nước ngưng tụ thành sương." },
+  { id:"c1_41", ch:1, num:41, q:"Sự thay đổi nhiệt độ 1 Kelvin (1 K) tương ứng với sự thay đổi:", opts:["1,8 độ Celsius.","32 độ Celsius.","1 độ Celsius (1 °C).","273 độ Celsius."], ans:2, exp:"Độ chia 1 K bằng độ chia 1 °C." },
+  { id:"c1_42", ch:1, num:42, q:"Vật liệu nào sau đây là chất rắn vô định hình?", opts:["Thuỷ tinh","Kim cương","Muối ăn","Sắt"], ans:0, exp:"Thủy tinh, nhựa, sáp, nhựa đường là chất rắn vô định hình." },
+  { id:"c1_43", ch:1, num:43, q:"Một lượng nước 0,5 kg cần thu nhiệt lượng bao nhiêu để tăng từ 20 °C lên 30 °C? (Biết c của nước khoảng 4180 J/kg.K)", opts:["2 090 J","20 900 J","83 600 J","41 800 J"], ans:1, exp:"Q = 0,5 × 4180 × (30 − 20) = 20 900 J." },
+  { id:"c1_44", ch:1, num:44, q:"Hiện tượng \"khí dãn nở sinh công\" làm giảm nội năng được ứng dụng trong thiết bị nào?", opts:["Bếp gas.","Máy làm lạnh (tủ lạnh, điều hoà).","Bàn là điện.","Đèn sợi đốt."], ans:1, exp:"Ứng dụng trong máy làm lạnh (tủ lạnh, điều hòa)." },
+  { id:"c1_45", ch:1, num:45, q:"Trong quá trình đẳng nhiệt (nhiệt độ không đổi) của khí lí tưởng, độ biến thiên nội năng ΔU bằng:", opts:["0","A","Q","Q + A"], ans:0, exp:"Khí lí tưởng đẳng nhiệt có T không đổi → ΔU = 0." },
+  { id:"c1_46", ch:1, num:46, q:"Tại sao trong các máy móc, người ta thường dùng dầu nhờn để bôi trơn?", opts:["Để giảm ma sát, hạn chế việc chuyển hoá cơ năng thành nội năng làm máy nóng lên.","Để tăng tốc độ chạy của máy.","Để máy nhìn đẹp hơn.","Để máy không bị rỉ sét (chỉ là phụ)."], ans:0, exp:"Giảm ma sát, hạn chế sinh nhiệt do thực hiện công." },
+  { id:"c1_47", ch:1, num:47, q:"Một vật có nhiệt độ -10 °C, nhiệt độ này trong thang Kelvin là:", opts:["263,15 K","-10 K","273,15 K","283,15 K"], ans:0, exp:"T = -10 + 273,15 = 263,15 K." },
+  { id:"c1_48", ch:1, num:48, q:"Sự sôi của một chất lỏng xảy ra ở nhiệt độ mà tại đó áp suất hơi bão hoà của chất lỏng:", opts:["Luôn bằng 1 atm.","Nhỏ hơn áp suất khí quyển.","Bằng áp suất tác dụng lên mặt thoáng chất lỏng.","Bằng 0."], ans:2, exp:"Điều kiện sôi: áp suất hơi bão hòa bằng áp suất trên mặt thoáng." },
+  { id:"c1_49", ch:1, num:49, q:"Bộ phận \"biến trở\" trong thí nghiệm đo nhiệt lượng có tác dụng gì?", opts:["Dùng để ngắt mạch điện khi nước sôi.","Thay đổi nhiệt dung riêng của nước.","Điều chỉnh cường độ dòng điện để kiểm soát công suất toả nhiệt.","Đo cường độ dòng điện."], ans:2, exp:"Điều chỉnh cường độ dòng điện." },
+  { id:"c1_50", ch:1, num:50, q:"Khi dùng quy tắc \"vật nhận năng lượng thì giá trị đại số tương đương\", nếu hệ toả nhiệt thì:", opts:["A > 0","Q > 0","ΔU = 0","Q < 0"], ans:3, exp:"Hệ tỏa nhiệt thì Q < 0." },
+  { id:"c1_51", ch:1, num:51, q:"Một ví dụ về chất rắn kết tinh đơn tinh thể là:", opts:["Thép","Thạch anh","Nhôm","Đồng"], ans:1, exp:"Thạch anh (tinh thể lớn) là đơn tinh thể; kim loại thông thường là đa tinh thể." },
+  { id:"c1_52", ch:1, num:52, q:"Trong thí nghiệm đo nhiệt nóng chảy riêng, tại sao phải dùng nhiệt kế có độ chia nhỏ (ví dụ 0,1 °C)?", opts:["Để quan sát chính xác sự thay đổi nhiệt độ rất nhỏ trong các giai đoạn thí nghiệm.","Để nhiệt kế không bị vỡ khi nước sôi.","Để đo được nhiệt độ cao hơn.","Để rút ngắn thời gian thí nghiệm."], ans:0, exp:"Để đo chính xác sự thay đổi nhiệt độ nhỏ." },
+  { id:"c1_53", ch:1, num:53, q:"Tại sao khi đổ nước sôi vào cốc bằng nhựa mỏng, cốc thường bị biến dạng?", opts:["Do nước sôi có khối lượng lớn.","Do nước sôi làm nhựa bị cháy.","Do nhiệt độ cao làm yếu các liên kết phân tử trong nhựa vô định hình, khiến nó dễ bị chảy/mềm đi.","Do áp suất trong cốc tăng lên."], ans:2, exp:"Nhựa là chất rắn vô định hình, mềm dần khi gặp nhiệt độ cao." },
+  { id:"c1_54", ch:1, num:54, q:"Trong quá trình truyền nhiệt, đại lượng nào sau đây được truyền từ vật này sang vật khác?", opts:["Nhiệt độ.","Khối lượng.","Nội năng toàn phần.","Nhiệt lượng (năng lượng nhiệt)."], ans:3, exp:"Nhiệt lượng." },
+  { id:"c1_55", ch:1, num:55, q:"Công thức tính nhiệt lượng (không có chuyển thể) là gì?", opts:["Q = mλ","Q = mc/ΔT","Q = mcΔT","Q = mL"], ans:2, exp:"Q = mcΔT." },
+  { id:"c1_56", ch:1, num:56, q:"Khi quan sát hiện tượng Brown, các hạt phấn hoa chuyển động càng nhanh khi:", opts:["Các hạt phấn hoa có kích thước càng lớn.","Nhiệt độ nước càng cao.","Ánh sáng chiếu vào càng mạnh.","Nước trong bình càng nhiều."], ans:1, exp:"Nhiệt độ cao → các phân tử nước chuyển động nhanh → va chạm mạnh hơn." },
+  { id:"c1_57", ch:1, num:57, q:"Một lượng nước đá ở -10 °C được đun nóng đến khi thành hơi ở 110 °C. Quá trình này gồm mấy giai đoạn thay đổi nội năng?", opts:["2","4","5 (Rắn tăng t, nóng chảy, lỏng tăng t, hoá hơi, hơi tăng t)","3"], ans:2, exp:"5 giai đoạn." },
+  { id:"c1_58", ch:1, num:58, q:"Tại sao khi đổ mồ hôi, nếu có gió thổi ta cảm thấy mát hơn?", opts:["Gió làm tăng quá trình dẫn nhiệt.","Gió làm tăng tốc độ bay hơi, quá trình bay hơi thu nhiệt từ cơ thể.","Gió ngăn cản quá trình bức xạ nhiệt.","Gió mang nhiệt độ thấp đến cơ thể."], ans:1, exp:"Gió thổi làm mồ hôi bay hơi nhanh hơn và thu nhiệt từ cơ thể." },
+  { id:"c1_59", ch:1, num:59, q:"Tại sao khi xịt nước hoa ở một góc phòng, một lát sau cả phòng đều ngửi thấy mùi?", opts:["Do gió thổi mùi đi.","Do nhiệt độ trong phòng quá cao.","Do nước hoa tự phân huỷ thành khí.","Do hiện tượng khuếch tán (các phân tử nước hoa chuyển động hỗn loạn về mọi phía)."], ans:3, exp:"Do hiện tượng khuếch tán." },
+  { id:"c1_60", ch:1, num:60, q:"Trong mô hình động học phân tử, thể tích của các phân tử được xem là:", opts:["Rất nhỏ so với khoảng cách giữa chúng (ở thể khí).","Không đáng kể ở mọi thể của vật chất.","Luôn cố định và không thể thay đổi.","Bằng thể tích của khối chất."], ans:0, exp:"Ở thể khí, kích thước phân tử rất nhỏ so với khoảng cách giữa chúng." },
+  { id:"c1_61", ch:1, num:61, q:"Tại sao thực phẩm để trong ngăn đá tủ lạnh thường bị khô (mất nước)?", opts:["Do tủ lạnh hút nước trực tiếp.","Do nước trong thực phẩm biến thành đá.","Do thực phẩm tự toả nhiệt.","Do hiện tượng thăng hoa của nước đá từ bề mặt thực phẩm vào không khí khô của tủ lạnh."], ans:3, exp:"Nước đá thăng hoa trực tiếp thành hơi trong không khí khô." },
+  { id:"c1_62", ch:1, num:62, q:"Phát biểu nào sau đây về nội năng là SAI?", opts:["Nội năng có thể chuyển hoá thành cơ năng.","Nội năng của vật phụ thuộc vào nhiệt độ và thể tích.","Vật có nhiệt độ 0 °C thì không có nội năng.","Đơn vị của nội năng là Joule (J)."], ans:2, exp:"Mọi vật ở mọi nhiệt độ đều có nội năng." },
+  { id:"c1_63", ch:1, num:63, q:"Khi một vật rắn đang nóng chảy, thế năng phân tử của nó:", opts:["Giảm đi.","Bằng không.","Tăng lên do khoảng cách phân tử thay đổi và cấu trúc mạng tinh thể bị phá vỡ.","Không đổi vì nhiệt độ không đổi."], ans:2, exp:"Nhiệt nóng chảy cung cấp làm phá vỡ mạng tinh thể, tăng thế năng phân tử." },
+  { id:"c1_64", ch:1, num:64, q:"Tại sao khi ta cầm vào một khối băng, tay ta lại bị dính chặt vào đó?", opts:["Do khối băng có áp suất thấp.","Do lực hút tĩnh điện giữa tay và băng.","Lớp nước mỏng trên da tay bị đông đặc lại khi tiếp xúc với khối băng rất lạnh.","Do da tay có chứa các chất keo dính."], ans:2, exp:"Hơi ẩm trên tay bị đông đặc thành băng dính chặt." },
+  { id:"c1_65", ch:1, num:65, q:"Trong bài thực hành, tại sao không được dùng nhiệt kế y tế để đo nhiệt độ nước đang sôi?", opts:["Vì nhiệt kế y tế không đo được nước.","Vì nhiệt kế y tế có giới hạn đo thấp (thường đến 42 °C), đo nước sôi sẽ làm nhiệt kế vỡ.","Vì nhiệt kế y tế quá đắt.","Vì nhiệt kế y tế không chính xác."], ans:1, exp:"Nhiệt kế y tế có giới hạn đo chỉ từ 35°C đến 42°C." },
+  { id:"c1_66", ch:1, num:66, q:"Khi hai vật có nhiệt độ khác nhau tiếp xúc nhau, quá trình truyền nhiệt sẽ diễn ra như thế nào?", opts:["Từ vật có nhiệt năng lớn sang vật có nhiệt năng nhỏ.","Từ vật có nhiệt độ cao sang vật có nhiệt độ thấp.","Từ vật có khối lượng lớn sang vật có khối lượng nhỏ.","Từ vật có thể tích lớn sang vật có thể tích nhỏ."], ans:1, exp:"Nhiệt tự truyền từ vật nhiệt độ cao sang vật nhiệt độ thấp." },
+  { id:"c1_67", ch:1, num:67, q:"Sắp xếp khoảng cách trung bình giữa các phân tử theo thứ tự tăng dần ở các thể của vật chất (trường hợp tổng quát):", opts:["Rắn, lỏng, khí","Khí, lỏng, rắn","Khí, rắn, lỏng","Lỏng, rắn, khí"], ans:0, exp:"Rắn < Lỏng < Khí." },
+  { id:"c1_68", ch:1, num:68, q:"Một hệ thức liên hệ giữa thang độ F (Fahrenheit) và thang độ C (Celsius) là:", opts:["t(°F) = (t(°C) - 32) / 1,8","t(°F) = 1,8 × t(°C) + 32","t(°F) = 1,8 × t(°C)","t(°F) = t(°C) + 32"], ans:1, exp:"t(°F) = 1,8 × t(°C) + 32." },
+  { id:"c1_69", ch:1, num:69, q:"Nhiệt lượng cần cung cấp cho khối lượng m chất lỏng để hoá hơi hoàn toàn ở nhiệt độ sôi là:", opts:["Q = m/L","Q = mL","Q = mλ","Q = mcΔT"], ans:1, exp:"Q = mL." },
+  { id:"c1_70", ch:1, num:70, q:"Sự nóng chảy của chất rắn kết tinh diễn ra ở:", opts:["Nhiệt độ phòng.","Nhiệt độ càng cao nếu khối lượng càng lớn.","Một nhiệt độ xác định không đổi (ở áp suất nhất định).","Một khoảng nhiệt độ biến thiên liên tục."], ans:2, exp:"Chất rắn kết tinh có nhiệt độ nóng chảy xác định." },
+  { id:"c1_71", ch:1, num:71, q:"Một bình chứa khí bị rò rỉ, áp suất khí trong bình giảm đi. Theo mô hình động học phân tử, điều này là do:", opts:["Nhiệt độ khí giảm.","Số lượng phân tử khí trong bình giảm, dẫn đến số lần va chạm lên thành bình giảm.","Lực hút giữa các phân tử khí tăng lên.","Kích thước phân tử khí nhỏ đi."], ans:1, exp:"Mật độ phân tử giảm → tần suất va chạm lên thành bình giảm." },
+  { id:"c1_72", ch:1, num:72, q:"Sự hoá hơi có thể xảy ra theo những hình thức nào?", opts:["Chỉ có sự bay hơi","Sự bay hơi và sự sôi","Sự thăng hoa và sự sôi","Chỉ có sự sôi"], ans:1, exp:"Sự bay hơi và sự sôi." },
+  { id:"c1_73", ch:1, num:73, q:"Hiện tượng \"nước đá khô\" (CO₂ rắn) biến trực tiếp thành hơi khi để ngoài không khí là ví dụ của:", opts:["Sự bay hơi.","Sự ngưng kết.","Sự hoá hơi.","Sự thăng hoa."], ans:3, exp:"Sự thăng hoa (rắn → khí)." },
+  { id:"c1_74", ch:1, num:74, q:"Plasma là trạng thái vật chất xuất hiện ở điều kiện nào?", opts:["Áp suất rất lớn, nén lỏng chất khí.","Điều kiện chân không tuyệt đối.","Nhiệt độ rất thấp (gần 0 K).","Nhiệt độ cực kỳ cao, chất khí bị ion hoá."], ans:3, exp:"Nhiệt độ rất cao làm chất khí bị ion hóa." },
+  { id:"c1_75", ch:1, num:75, q:"Một chất đang ở thể rắn, được cung cấp nhiệt lượng nhưng nhiệt độ không tăng. Chất đó đang:", opts:["Bay hơi.","Thực hiện công.","Nóng chảy.","Ngưng tụ."], ans:2, exp:"Đang nóng chảy ở nhiệt độ nóng chảy." },
+  { id:"c1_76", ch:1, num:76, q:"Theo định luật 1 NĐLH, nếu một hệ hoàn toàn cách nhiệt (Q = 0) bị nén (A > 0), nhiệt độ của hệ sẽ:", opts:["Giữ nguyên","Không xác định","Giảm xuống","Tăng lên"], ans:3, exp:"ΔU = A > 0 → nội năng tăng → nhiệt độ tăng lên." },
+  { id:"c1_77", ch:1, num:77, q:"Chất nào sau đây thường được dùng làm chất tải nhiệt trong các máy làm lạnh?", opts:["Nước nguyên chất.","Các chất có nhiệt hoá hơi riêng lớn và nhiệt độ sôi thấp.","Thuỷ ngân.","Dầu hỏa."], ans:1, exp:"Nhiệt hóa hơi riêng lớn giúp thu nhiều nhiệt khi bay hơi ở t° thấp." },
+  { id:"c1_78", ch:1, num:78, q:"Nhiệt độ sôi của chất lỏng phụ thuộc vào:", opts:["Diện tích mặt thoáng.","Hình dạng bình chứa.","Khối lượng chất lỏng.","Áp suất khí trên mặt thoáng."], ans:3, exp:"Áp suất trên mặt thoáng tăng thì nhiệt độ sôi tăng." },
+  { id:"c1_79", ch:1, num:79, q:"Khi cung cấp nhiệt lượng cho một vật mà không làm thay đổi trạng thái và thể tích, thì:", opts:["Nội năng không đổi.","Thế năng phân tử tăng lên.","Động năng trung bình của các phân tử tăng lên.","Động năng phân tử giảm."], ans:2, exp:"Nhiệt độ vật tăng → động năng trung bình các phân tử tăng lên." },
+  { id:"c1_80", ch:1, num:80, q:"Tính chất \"đẳng hướng\" thường thuộc về loại chất rắn nào?", opts:["Chất rắn vô định hình và chất rắn đa tinh thể.","Chất rắn đơn tinh thể.","Thạch anh.","Kim cương."], ans:0, exp:"Chất rắn vô định hình và đa tinh thể có tính đẳng hướng." },
+  { id:"c1_81", ch:1, num:81, q:"Một ví dụ về sự truyền nhiệt bằng bức xạ nhiệt là:", opts:["Nhiệt từ Mặt Trời truyền đến Trái Đất.","Nung nóng một đầu thanh đồng.","Dùng máy sấy tóc.","Đun nước trong ấm."], ans:0, exp:"Bức xạ nhiệt truyền được qua chân không." },
+  { id:"c1_82", ch:1, num:82, q:"Đồ thị biểu diễn quá trình nóng chảy của nước đá theo thời gian (nhiệt độ - thời gian) có đoạn nằm ngang ứng với giai đoạn nào?", opts:["Nước đá đang nóng chảy thành nước ở 0 °C.","Nước lỏng đang nóng lên.","Nước đá đang nóng lên dưới 0 °C.","Nước đang sôi."], ans:0, exp:"Đoạn nằm ngang ở 0 °C ứng với quá trình nóng chảy." },
+  { id:"c1_83", ch:1, num:83, q:"Theo mô hình động học phân tử, phát biểu nào sau đây là KHÔNG chính xác?", opts:["Các phân tử ở thể rắn hoàn toàn đứng yên.","Giữa các phân tử luôn có khoảng cách.","Vật chất được cấu tạo bởi các phân tử.","Nhiệt độ càng cao, phân tử chuyển động càng nhanh."], ans:0, exp:"Phân tử ở thể rắn luôn dao động quanh vị trí cân bằng, không đứng yên." },
+  { id:"c1_84", ch:1, num:84, q:"Đối với chất khí, khi nhiệt độ tăng thì:", opts:["Thế năng tương tác của các phân tử tăng mạnh.","Khoảng cách giữa các phân tử giảm đi.","Lực tương tác phân tử trở nên rất lớn.","Động năng trung bình của các phân tử tăng."], ans:3, exp:"Động năng trung bình tỉ lệ thuận với nhiệt độ tuyệt đối." },
+  { id:"c1_85", ch:1, num:85, q:"Thiết bị \"Cảm biến nhiệt độ\" trong các bài thực hành vật lí 12 thường hoạt động dựa trên nguyên lí:", opts:["Sự thay đổi điện trở của vật liệu theo nhiệt độ.","Sự dãn nở của cột thuỷ ngân.","Sự thay đổi màu sắc của kim loại.","Sự thay đổi khối lượng của vật."], ans:0, exp:"Cảm biến nhiệt độ điện tử thường dựa vào sự thay đổi điện trở theo nhiệt độ." },
+  { id:"c1_86", ch:1, num:86, q:"Hiện tượng nào sau đây chứng tỏ chất rắn có cấu trúc tinh thể?", opts:["Có hình dạng hình học xác định và nhiệt độ nóng chảy xác định.","Tan được trong nước.","Có thể dẫn điện.","Có thể uốn cong được."], ans:0, exp:"Đặc trưng của chất rắn kết tinh." },
+  { id:"c1_87", ch:1, num:87, q:"Tại sao khi đun nóng một thanh sắt, chiều dài của nó lại tăng lên?", opts:["Vì các phân tử sắt nở to ra.","Vì khoảng cách trung bình giữa các phân tử sắt tăng lên do dao động mạnh hơn.","Vì số lượng phân tử sắt tăng lên.","Vì không khí chui vào bên trong thanh sắt."], ans:1, exp:"Khoảng cách trung bình giữa các phân tử tăng lên khi dao động mạnh hơn." },
+  { id:"c1_88", ch:1, num:88, q:"Khi nước trong ấm đang sôi, nếu ta tiếp tục đun thì nhiệt năng cung cấp được dùng để làm gì?", opts:["Thực hiện công dãn nở hoàn toàn.","Làm tăng nhiệt độ của nước.","Phá vỡ liên kết giữa các phân tử để chuyển từ lỏng sang khí.","Tăng động năng tịnh tiến của phân tử."], ans:2, exp:"Dùng để phá vỡ liên kết giữa các phân tử (hóa hơi)." },
+  { id:"c1_89", ch:1, num:89, q:"Khi nén một khối khí trong xilanh kín và cách nhiệt, nội năng của khối khí tăng lên là do:", opts:["Khối khí tự toả nhiệt.","Khối khí nhận được nhiệt lượng.","Khối khí nhận công từ bên ngoài.","Các phân tử khí bị ép lại nên chuyển động chậm đi."], ans:2, exp:"Hệ cách nhiệt (Q = 0) nhận công (A > 0) → ΔU = A > 0." },
+  { id:"c1_90", ch:1, num:90, q:"Khi đo nhiệt dung riêng, việc bỏ qua nhiệt lượng mà nhiệt lượng kế hấp thụ sẽ gây ra hiện tượng gì đối với kết quả đo?", opts:["Không làm thay đổi kết quả.","Làm hỏng thiết bị đo.","Làm nhiệt dung riêng đo được nhỏ hơn thực tế.","Làm nhiệt dung riêng đo được lớn hơn thực tế."], ans:3, exp:"Thí nghiệm dùng điện trở đun nước (Q_điện = m·c·ΔT): bỏ qua nhiệt lượng kế hấp thụ làm giá trị c tính ra lớn hơn thực tế (nếu dùng thí nghiệm trộn nhiệt thì có thể là C)." },
+  { id:"c1_91", ch:1, num:91, q:"Ý nghĩa của \"Nhiệt hoá hơi riêng\" (L) là nhiệt lượng cần để hoá hơi:", opts:["1 kg chất lỏng từ 0 độ C đến khi hoá hơi hoàn toàn.","1 kg chất lỏng ở nhiệt độ bất kỳ.","1 kg chất lỏng ở nhiệt độ sôi.","Một lượng chất lỏng bất kỳ ở nhiệt độ sôi."], ans:2, exp:"1 kg chất lỏng chuyển hoàn toàn sang khí ở nhiệt độ sôi." },
+  { id:"c1_92", ch:1, num:92, q:"Công thức tính nhiệt lượng cung cấp cho quá trình nóng chảy là:", opts:["Q = mcΔT","Q = UIt","Q = mλ","Q = mL"], ans:2, exp:"Q = mλ." },
+  { id:"c1_93", ch:1, num:93, q:"Tại sao khi ta mở cửa lò nướng đang nóng, ta thấy một luồng khí nóng hắt vào mặt?", opts:["Do sự dẫn nhiệt của không khí.","Do sự đối lưu của không khí nóng từ trong lò thoát ra ngoài.","Do bức xạ nhiệt.","Do lò nướng bị hỏng."], ans:1, exp:"Dòng đối lưu của khí nóng." },
+  { id:"c1_94", ch:1, num:94, q:"Tại sao khi đun nước trên núi cao, nước sôi ở nhiệt độ thấp hơn 100 °C?", opts:["Vì nước trên núi tinh khiết hơn.","Vì thiếu Oxy để duy trì sự cháy.","Vì trên cao không khí lạnh hơn.","Vì áp suất khí quyển trên cao thấp hơn."], ans:3, exp:"Áp suất khí quyển thấp hơn → nhiệt độ sôi giảm." },
+  { id:"c1_95", ch:1, num:95, q:"Chuyển động của các phân tử chất lỏng được mô tả là:", opts:["Chỉ đứng yên tại chỗ.","Tự do di chuyển khắp nơi như chất khí.","Dao động quanh các vị trí cân bằng và các vị trí này luôn thay đổi.","Chuyển động theo đường thẳng giữa hai lần va chạm."], ans:2, exp:"Dao động quanh vị trí cân bằng và các vị trí này luôn thay đổi." },
+  { id:"c1_96", ch:1, num:96, q:"Trong thang nhiệt độ Celsius, nhiệt độ nước đá đang tan (ở 1 atm) được chọn là:", opts:["273 K","100 °C","32 °F","0 °C"], ans:3, exp:"0 °C." },
+  { id:"c1_97", ch:1, num:97, q:"Tính chất nào sau đây là chung cho cả chất lỏng và chất khí?", opts:["Có hình dạng của phần bình chứa nó.","Rất khó nén.","Có thể tích xác định.","Các phân tử chỉ dao động quanh vị trí cân bằng."], ans:0, exp:"Cả chất lỏng và chất khí đều có hình dạng phần bình chứa." },
+  { id:"c1_98", ch:1, num:98, q:"Điều kiện để một chất lỏng bắt đầu sôi là:", opts:["Có sự chênh lệch nhiệt độ lớn giữa đáy và mặt nước.","Áp suất hơi bão hoà bên trong bọt khí bằng áp suất mặt thoáng.","Áp suất hơi khô bằng áp suất khí quyển.","Nhiệt độ chất lỏng đạt 100 °C."], ans:1, exp:"Áp suất hơi bão hòa bằng áp suất mặt thoáng." },
+  { id:"c1_99", ch:1, num:99, q:"Khi nấu thức ăn bằng nồi áp suất, thức ăn nhanh chín hơn là do:", opts:["Nồi áp suất toả nhiệt mạnh hơn.","Áp suất cao làm tăng nhiệt độ sôi của nước, giúp thức ăn tiếp nhận nhiệt độ cao hơn 100 °C.","Do nước trong nồi áp suất không bao giờ bay hơi.","Nồi áp suất kín nên không có vi khuẩn chui vào."], ans:1, exp:"Áp suất cao làm nước sôi ở > 100°C." },
+  { id:"c1_100", ch:1, num:100, q:"Đồ thị biểu diễn mối liên hệ giữa nhiệt độ Celsius (t) và nhiệt độ Kelvin (T) có dạng:", opts:["Một đường thẳng đi qua gốc toạ độ.","Một đường thẳng không đi qua gốc toạ độ.","Một đường thẳng song song với trục hoành.","Một đường cong parabol."], ans:1, exp:"T = t + 273,15 là đường thẳng không đi qua gốc tọa độ." },
+  { id:"c1_101", ch:1, num:101, q:"Sự sôi khác với sự bay hơi ở điểm nào?", opts:["Không cần cung cấp nhiệt lượng.","Xảy ra ở mọi nhiệt độ.","Chỉ xảy ra trên bề mặt chất lỏng.","Xảy ra cả trên bề mặt và trong lòng chất lỏng."], ans:3, exp:"Sự sôi xảy ra cả trong lòng và trên mặt thoáng chất lỏng." },
+  { id:"c1_102", ch:1, num:102, q:"Ở thể rắn, các phân tử sắp xếp như thế nào?", opts:["Khoảng cách rất lớn so với kích thước phân tử.","Trật tự và chặt chẽ.","Không có vị trí cân bằng xác định.","Hoàn toàn ngẫu nhiên."], ans:1, exp:"Trật tự và chặt chẽ." },
+  { id:"c1_103", ch:1, num:103, q:"Có mấy cách chính để làm thay đổi nội năng của một vật?", opts:["2 (Thực hiện công và truyền nhiệt)","1 (Chỉ truyền nhiệt)","3 (Thực hiện công, truyền nhiệt và bức xạ)","Chỉ thay đổi thể tích."], ans:0, exp:"2 cách: thực hiện công và truyền nhiệt." },
+  { id:"c1_104", ch:1, num:104, q:"Trong mô hình động học phân tử, thế năng phân tử xuất hiện là do:", opts:["Các phân tử chuyển động nhanh.","Các phân tử ở độ cao nhất định.","Các phân tử có khối lượng.","Giữa các phân tử có lực tương tác (hút và đẩy)."], ans:3, exp:"Do lực tương tác phân tử." },
+  { id:"c1_105", ch:1, num:105, q:"Thí nghiệm cọ xát hai miếng kim loại vào nhau làm chúng nóng lên là ví dụ của quá trình:", opts:["Sự hoá hơi.","Truyền nhiệt năng từ vật này sang vật khác.","Chuyển hoá từ cơ năng sang nội năng.","Sự dãn nở vì nhiệt."], ans:2, exp:"Thực hiện công chuyển cơ năng thành nội năng." },
+  { id:"c1_106", ch:1, num:106, q:"Khi một giọt nước rơi trên một tấm sắt rất nóng, nó \"nhảy múa\" và lâu bay hơi hơn dự kiến. Hiện tượng này liên quan đến:", opts:["Sự tăng áp suất khí quyển cục bộ.","Sự nóng chảy.","Lớp hơi cách nhiệt hình thành dưới giọt nước (Hiệu ứng Leidenfrost).","Sự thăng hoa của sắt."], ans:2, exp:"Hiệu ứng Leidenfrost tạo lớp hơi cách nhiệt dưới giọt nước." },
+  { id:"c1_107", ch:1, num:107, q:"Quy ước dấu A < 0 trong nguyên lí 1 NĐLH có nghĩa là:", opts:["Hệ nhận công từ bên ngoài.","Hệ bị nén lại.","Nội năng của hệ luôn giảm.","Hệ thực hiện công (sinh công) lên vật khác."], ans:3, exp:"A < 0: hệ thực hiện công." },
+  { id:"c1_108", ch:1, num:108, q:"Nội năng của một vật là gì?", opts:["Là động năng chuyển động của vật đó.","Là nhiệt lượng mà vật toả ra.","Là tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.","Là thế năng hấp dẫn của vật."], ans:2, exp:"Định nghĩa nội năng." },
+  { id:"c1_109", ch:1, num:109, q:"Thí nghiệm về \"nén khí trong xilanh có pit-tông kín\" minh hoạ rõ nhất cho nội dung nào?", opts:["Sự nóng chảy.","Sự truyền nhiệt bằng đối lưu.","Sự dãn nở vì nhiệt của chất lỏng.","Sự thay đổi nội năng bằng cách thực hiện công."], ans:3, exp:"Làm thay đổi nội năng bằng thực hiện công." },
+  { id:"c1_110", ch:1, num:110, q:"Nhiệt hoá hơi riêng của một chất lỏng phụ thuộc vào yếu tố nào?", opts:["Nhiệt độ ban đầu của chất lỏng.","Áp suất bên ngoài bình chứa.","Bản chất của chất lỏng và nhiệt độ mà ở đó nó hoá hơi.","Khối lượng của chất lỏng."], ans:2, exp:"Phụ thuộc bản chất chất lỏng và nhiệt độ hóa hơi." }
+,
+  { id:"c1_111", ch:1, num:111, q:"Đại lượng nào đặc trưng cho khả năng tích trữ nhiệt lượng của một đơn vị khối lượng chất khi tăng lên 1 độ?", opts:["Nhiệt dung riêng.","Nhiệt hoá hơi riêng.","Nhiệt nóng chảy riêng.","Nội năng."], ans:0, exp:"Nhiệt dung riêng." },
+  { id:"c1_112", ch:1, num:112, q:"Sự nóng chảy của các chất rắn vô định hình có đặc điểm:", opts:["Luôn xảy ra ở 0 °C.","Nhiệt độ tăng dần trong quá trình chuyển sang thể lỏng.","Nhiệt độ không đổi trong suốt quá trình.","Không cần cung cấp nhiệt lượng."], ans:1, exp:"Chất rắn vô định hình mềm dần và nhiệt độ tăng liên tục khi nóng chảy." },
+  { id:"c1_113", ch:1, num:113, q:"Khi dội nước sôi vào cốc thuỷ tinh dày, cốc dễ bị vỡ hơn cốc mỏng vì:", opts:["Thuỷ tinh dày chịu lực kém hơn.","Cốc dày hấp thụ nhiệt nhiều hơn.","Thuỷ tinh mỏng dẻo hơn thuỷ tinh dày.","Sự giãn nở nhiệt không đồng đều giữa lớp trong và lớp ngoài gây ra ứng suất lớn."], ans:3, exp:"Thành trong nở nhiệt trước thành ngoài gây ứng suất lớn làm nứt vỡ." },
+  { id:"c1_114", ch:1, num:114, q:"Điểm khác biệt cơ bản giữa chất rắn kết tinh và chất rắn vô định hình là:", opts:["Cấu trúc vi mô (mạng tinh thể) và nhiệt độ nóng chảy.","Màu sắc và độ cứng của vật liệu.","Khối lượng riêng của vật chất.","Khả năng dẫn điện và dẫn nhiệt."], ans:0, exp:"Chất rắn kết tinh có cấu trúc mạng tinh thể và nhiệt độ nóng chảy xác định." },
+  { id:"c1_115", ch:1, num:115, q:"Theo mô hình động học phân tử, giữa các phân tử khí có lực hút rất yếu nên chúng:", opts:["Luôn dính chặt vào nhau.","Chuyển động hoàn toàn tự do và chiếm toàn bộ thể tích bình chứa.","Chỉ chuyển động theo một hướng.","Có thể tích xác định."], ans:1, exp:"Phân tử khí chuyển động tự do chiếm toàn bộ thể tích bình chứa." },
+  { id:"c1_116", ch:1, num:116, q:"Tại sao khi cho vài giọt cồn vào tay, ta cảm thấy lạnh buốt?", opts:["Vì cồn phản ứng hoá học với da tay.","Vì cồn có nhiệt độ thấp hơn tay.","Vì cồn có nhiệt dung riêng rất lớn.","Vì cồn bay hơi rất nhanh và thu nhiệt từ tay."], ans:3, exp:"Cồn bay hơi nhanh và thu nhiệt từ da tay." },
+  { id:"c1_117", ch:1, num:117, q:"Khi tốc độ bay hơi bằng tốc độ ngưng tụ, ta có:", opts:["Sự thăng hoa.","Sự sôi.","Sự đông đặc hoàn toàn.","Trạng thái cân bằng động (hơi bão hoà)."], ans:3, exp:"Trạng thái cân bằng động (hơi bão hòa)." },
+  { id:"c1_118", ch:1, num:118, q:"Đơn vị của nhiệt lượng là gì?", opts:["Newton (N)","Watt (W)","Kelvin (K)","Jun (J)"], ans:3, exp:"Joule (J)." },
+  { id:"c1_119", ch:1, num:119, q:"Khi quan sát dưới kính hiển vi các hạt phấn hoa trong nước chuyển động hỗn loạn, đó là hiện tượng:", opts:["Chuyển động của các phân tử phấn hoa.","Chuyển động Brown (do các phân tử nước va chạm vào hạt phấn hoa).","Sự đối lưu của dòng nước.","Chuyển động tự do của sinh vật nhỏ."], ans:1, exp:"Chuyển động Brown." },
+  { id:"c1_120", ch:1, num:120, q:"Nhiệt độ của vật đặc trưng cho:", opts:["Thể tích của vật.","Số lượng phân tử của vật.","Độ cứng của vật.","Mức độ chuyển động nhiệt của các phân tử cấu tạo nên vật."], ans:3, exp:"Đặc trưng cho mức độ chuyển động nhiệt (động năng trung bình) của phân tử." },
+  { id:"c1_121", ch:1, num:121, q:"Động năng chuyển động nhiệt của phân tử bao gồm những loại nào?", opts:["Chỉ có động năng tịnh tiến.","Chỉ có động năng dao động.","Động năng tịnh tiến, động năng quay và động năng dao động.","Chỉ có động năng quay."], ans:2, exp:"Gồm động năng tịnh tiến, quay và dao động." },
+  { id:"c1_122", ch:1, num:122, q:"Tại sao khi cầm vào quai xoong bằng nhựa ta không thấy nóng bằng quai bằng đồng?", opts:["Đồng có nhiệt dung riêng lớn hơn nhựa.","Đồng toả nhiệt nhiều hơn nhựa.","Nhựa dẫn nhiệt kém hơn đồng, nên tốc độ truyền nhiệt vào tay chậm hơn.","Nhựa có nhiệt độ thấp hơn đồng."], ans:2, exp:"Nhựa dẫn nhiệt kém hơn kim loại." },
+  { id:"c1_123", ch:1, num:123, q:"Để đo nhiệt độ của một vật, ta phải cho nhiệt kế tiếp xúc với vật đó cho đến khi:", opts:["Thuỷ ngân trong nhiệt kế dâng lên cao nhất.","Nhiệt lượng của nhiệt kế bằng nhiệt lượng của vật.","Đạt trạng thái cân bằng nhiệt giữa nhiệt kế và vật.","Vật đó nóng chảy."], ans:2, exp:"Đạt trạng thái cân bằng nhiệt." },
+  { id:"c1_124", ch:1, num:124, q:"Khi nói về sự bay hơi, phát biểu nào ĐÚNG?", opts:["Chỉ những phân tử có động năng đủ lớn mới có thể thoát ra khỏi mặt thoáng.","Khi bay hơi, chất lỏng toả nhiệt ra môi trường.","Chất lỏng bay hơi càng nhanh khi nhiệt độ càng thấp.","Sự bay hơi chỉ xảy ra ở nhiệt độ 100 °C."], ans:0, exp:"Các phân tử ở mặt thoáng có động năng đủ lớn thắng được lực hút sẽ thoát ra ngoài." },
+  { id:"c1_125", ch:1, num:125, q:"Phát biểu nào sau đây là đặc điểm của chất rắn đa tinh thể?", opts:["Có tính dị hướng.","Ví dụ như thuỷ tinh, nhựa đường.","Có tính đẳng hướng (do các tinh thể con sắp xếp hỗn độn).","Không có nhiệt độ nóng chảy xác định."], ans:2, exp:"Chất rắn đa tinh thể có tính đẳng hướng và có nhiệt độ nóng chảy xác định." },
+  { id:"c1_126", ch:1, num:126, q:"Cấu trúc của chất lỏng khác với chất khí chủ yếu ở điểm nào?", opts:["Khoảng cách phân tử lỏng lớn hơn khí.","Hình dạng chất lỏng luôn là hình cầu.","Phân tử lỏng hoàn toàn đứng yên.","Thể tích chất lỏng không thay đổi khi nén."], ans:3, exp:"Chất lỏng có thể tích xác định, rất khó nén." },
+  { id:"c1_127", ch:1, num:127, q:"Biểu thức của nguyên lí 1 Nhiệt động lực học là:", opts:["A = ΔU + Q","ΔU = A + Q","Q = ΔU + A","ΔU = A - Q"], ans:1, exp:"ΔU = A + Q." },
+  { id:"c1_128", ch:1, num:128, q:"Trong suốt thời gian chất rắn kết tinh đang nóng chảy, nhiệt độ của khối chất sẽ:", opts:["Tăng rồi giảm","Tăng liên tục","Không thay đổi","Giảm liên tục"], ans:2, exp:"Không thay đổi trong suốt quá trình nóng chảy." },
+  { id:"c1_129", ch:1, num:129, q:"Đồ thị biểu diễn nhiệt độ theo thời gian của chất rắn vô định hình khi nung nóng là:", opts:["Một đường đi lên liên tục (không có đoạn nằm ngang).","Một đường nằm ngang hoàn toàn.","Một đường đi xuống.","Một đường có đoạn nằm ngang."], ans:0, exp:"Không có nhiệt độ nóng chảy xác định nên đường đi lên liên tục." },
+  { id:"c1_130", ch:1, num:130, q:"Tại sao các ống dẫn hơi nước nóng trong nhà máy thường có một đoạn uốn cong hình chữ U?", opts:["Để giảm chi phí vật liệu.","Để hơi nước chảy mạnh hơn.","Để ống có thể giãn nở tự do khi nhiệt độ thay đổi đột ngột mà không bị nứt gãy.","Để hơi nước được lọc sạch."], ans:2, exp:"Tránh hư hỏng do sự nở vì nhiệt." },
+  { id:"c1_131", ch:1, num:131, q:"Nhiệt nóng chảy riêng λ của một chất rắn phụ thuộc vào:", opts:["Nhiệt độ của môi trường.","Khối lượng vật rắn.","Hình dạng của vật rắn.","Bản chất của chất rắn."], ans:3, exp:"Phụ thuộc vào bản chất của chất rắn." },
+  { id:"c1_132", ch:1, num:132, q:"Đối với chất khí lí tưởng, khi thể tích tăng gấp đôi và nhiệt độ giữ không đổi thì nội năng của nó:", opts:["Tăng gấp bốn.","Tăng gấp đôi.","Giảm một nửa.","Không thay đổi."], ans:3, exp:"Nội năng khí lí tưởng chỉ phụ thuộc nhiệt độ → không đổi." },
+  { id:"c1_133", ch:1, num:133, q:"Tại sao khi bơm xe đạp, thân bơm lại nóng lên?", opts:["Do nhiệt độ không khí bên ngoài cao.","Do ma sát giữa pit-tông và thành bơm.","Do ta thực hiện công làm nén khí, nội năng khí tăng và truyền nhiệt ra vỏ.","Cả B và C đều đúng."], ans:3, exp:"Cả ma sát và công nén khí đều làm thân bơm nóng lên." },
+  { id:"c1_134", ch:1, num:134, q:"Thang nhiệt độ Kelvin có vạch số 0 (0 K) tương ứng với:", opts:["-273,15 °C.","Độ không tuyệt đối.","Nhiệt độ nước đá đang tan.","Cả A và B đúng."], ans:3, exp:"0 K là độ không tuyệt đối (-273,15 °C)." },
+  { id:"c1_135", ch:1, num:135, q:"Sự bay hơi của chất lỏng xảy ra ở:", opts:["Trong lòng chất lỏng.","Mặt thoáng của chất lỏng.","Đáy bình chứa chất lỏng.","Tại các bọt khí bên trong chất lỏng."], ans:1, exp:"Mặt thoáng của chất lỏng." },
+  { id:"c1_136", ch:1, num:136, q:"Trong thí nghiệm Brown, nếu ta tăng nhiệt độ của chất lỏng thì chuyển động của hạt phấn hoa sẽ:", opts:["Chuyển động theo đường thẳng.","Trở nên nhanh và hỗn loạn hơn.","Đứng yên hoàn toàn.","Trở nên chậm lại."], ans:1, exp:"Nhanh và hỗn loạn hơn." },
+  { id:"c1_137", ch:1, num:137, q:"Tốc độ bay hơi của một chất lỏng KHÔNG phụ thuộc vào yếu tố nào sau đây?", opts:["Thể tích chất lỏng","Nhiệt độ chất lỏng","Diện tích mặt thoáng","Tốc độ gió"], ans:0, exp:"Không phụ thuộc vào thể tích chất lỏng." },
+  { id:"c1_139", ch:1, num:139, q:"Trong thí nghiệm đo nhiệt nóng chảy riêng của nước đá, tại sao cần dùng nước đá vụn?", opts:["Để dễ cân khối lượng.","Để giảm nhiệt độ của nước đá xuống dưới 0 °C.","Để quá trình nóng chảy diễn ra nhanh và đồng đều hơn.","Để tiết kiệm nước đá."], ans:2, exp:"Diện tích tiếp xúc lớn giúp nóng chảy nhanh và đồng đều." },
+  { id:"c1_140", ch:1, num:140, q:"Đơn vị của nhiệt nóng chảy riêng (λ) trong hệ SI là gì?", opts:["J/kg.K","J/kg","J/K","W/kg"], ans:1, exp:"J/kg." },
+  { id:"c1_141", ch:1, num:141, q:"Tại sao quần áo phơi trong bóng râm vẫn có thể khô?", opts:["Do ánh sáng khuếch tán.","Do quần áo tự thoát nước ra.","Do sự bay hơi diễn ra ở mọi nhiệt độ, miễn là mặt thoáng không bị bão hoà hơi nước.","Do gió mang nhiệt đến."], ans:2, exp:"Sự bay hơi diễn ra ở mọi nhiệt độ." },
+  { id:"c1_142", ch:1, num:142, q:"Nhiệt lượng cần cung cấp để 1 kg một chất rắn nóng chảy hoàn toàn ở nhiệt độ nóng chảy gọi là:", opts:["Nhiệt nóng chảy riêng","Nhiệt hoá hơi riêng","Nhiệt dung riêng","Nhiệt độ nóng chảy"], ans:0, exp:"Nhiệt nóng chảy riêng." },
+  { id:"c1_143", ch:1, num:143, q:"Tại sao các bọt khí trong nồi nước đang sôi lại to dần khi đi từ đáy lên mặt nước?", opts:["Do các phân tử nước chui vào bọt khí nhiều hơn.","Do bọt khí hút thêm Oxy từ nước.","Do nhiệt độ ở mặt nước cao hơn.","Do áp suất thuỷ tĩnh giảm đi khi bọt khí đi lên cao."], ans:3, exp:"Áp suất giảm khi lên gần mặt thoáng → bọt khí dãn nở to dần." },
+  { id:"c1_144", ch:1, num:144, q:"Thí nghiệm đun nóng một ống nghiệm chứa nước, ở phía trên có một cục nước đá được kẹp lại ở đáy. Tại sao nước ở trên sôi mà đá ở đáy chưa tan?", opts:["Do sự đối lưu của chất lỏng chỉ đưa dòng nước nóng lên trên, còn nước là chất dẫn nhiệt kém.","Do ống nghiệm làm bằng chất cách nhiệt.","Do cục đá toả ra hơi lạnh cực mạnh.","Do đá quá cứng."], ans:0, exp:"Nước dẫn nhiệt kém và đối lưu hướng lên trên." },
+  { id:"c1_145", ch:1, num:145, q:"Chất rắn nào sau đây sẽ mềm dần ra khi bị đun nóng chứ không nóng chảy ở một nhiệt độ cố định?", opts:["Băng phiến","Thiếc","Nước đá","Sáp (nến)"], ans:3, exp:"Sáp (nến) là chất rắn vô định hình." },
+  { id:"c1_146", ch:1, num:146, q:"Trạng thái cân bằng nhiệt giữa hai vật đạt được khi:", opts:["Nội năng của hai vật bằng nhau.","Nhiệt lượng hai vật hấp thụ bằng nhau.","Nhiệt độ của hai vật bằng nhau.","Khối lượng và nhiệt độ hai vật bằng nhau."], ans:2, exp:"Nhiệt độ hai vật bằng nhau." },
+  { id:"c1_147", ch:1, num:147, q:"Trong thang nhiệt độ Kelvin, nhiệt độ của một vật không bao giờ đạt đến 0 K vì:", opts:["Vì 0 K là nhiệt độ quá nóng.","Đó là giới hạn lý thuyết mà tại đó mọi chuyển động nhiệt ngừng lại (vi phạm các nguyên lí vật lí).","Công nghệ hiện nay chưa đủ mạnh.","Vì thang Kelvin không có số 0."], ans:1, exp:"Giới hạn lí thuyết mà tại đó chuyển động nhiệt tối thiểu." },
+  { id:"c1_148", ch:1, num:148, q:"Để đo nhiệt dung riêng của nước trong thực hành, ta thường dùng thiết bị gì để cách nhiệt với môi trường?", opts:["Nhiệt kế","Ampe kế","Cân điện tử","Nhiệt lượng kế"], ans:3, exp:"Nhiệt lượng kế." },
+  { id:"c1_149", ch:1, num:149, q:"Thang nhiệt độ Celsius được phân chia dựa trên:", opts:["Nhiệt độ đóng băng và sôi của nước tinh khiết ở áp suất chuẩn.","Chuyển động của phân tử khí lí tưởng.","Nhiệt độ cơ thể người.","Nhiệt độ của các ngôi sao."], ans:0, exp:"0 °C (nước đá đang tan) và 100 °C (nước sôi) ở 1 atm." },
+  { id:"c1_150", ch:1, num:150, q:"Sự ngưng tụ là quá trình ngược lại của:", opts:["Sự nóng chảy.","Sự thăng hoa.","Sự bay hơi.","Sự đông đặc."], ans:2, exp:"Sự bay hơi." },
+  { id:"c1_151", ch:1, num:151, q:"Nội năng của một hệ có thể biến đổi do:", opts:["Do cả thực hiện công và truyền nhiệt.","Chỉ do thực hiện công.","Không thể biến đổi trừ khi thay đổi khối lượng.","Chỉ do truyền nhiệt."], ans:0, exp:"Thực hiện công và truyền nhiệt." },
+  { id:"c1_152", ch:1, num:152, q:"Phát biểu nào sau đây mô tả đúng về nhiệt dung riêng?", opts:["Chất có nhiệt dung riêng lớn thì nóng lên rất nhanh.","Chất có nhiệt dung riêng lớn thì cần nhiều nhiệt lượng để tăng nhiệt độ.","Nhiệt dung riêng của một chất phụ thuộc vào khối lượng chất đó.","Đơn vị của nhiệt dung riêng là J/kg."], ans:1, exp:"Nhiệt dung riêng lớn thì cần nhiều nhiệt lượng để tăng 1 K." },
+  { id:"c1_153", ch:1, num:153, q:"Tại sao bình thuỷ (phích nước) lại có thể giữ nước nóng lâu?", opts:["Do nước trong phích không bao giờ bay hơi.","Do phích nước có khả năng tự tạo ra nhiệt.","Do lớp chân không giữa hai lớp thuỷ tinh ngăn cản sự dẫn nhiệt và đối lưu.","Do vỏ phích làm bằng nhựa dày."], ans:2, exp:"Lớp chân không ngăn dẫn nhiệt và đối lưu; lớp tráng bạc ngăn bức xạ nhiệt." },
+  { id:"c1_154", ch:1, num:154, q:"Chuyển động nhiệt của các phân tử là:", opts:["Chuyển động của vật khi được đun nóng.","Chuyển động hỗn loạn của các nguyên tử, phân tử cấu tạo nên vật.","Chuyển động không bao giờ dừng lại.","Cả B và C đều đúng."], ans:3, exp:"Hỗn loạn và không ngừng." },
+  { id:"c1_155", ch:1, num:155, q:"Trong thí nghiệm đo nhiệt hóa hơi riêng của nước, việc sử dụng \"bình nhiệt lượng kế hai lớp\" nhằm mục đích:", opts:["Để nước nhanh sôi hơn.","Để bảo vệ người làm thí nghiệm không bị bỏng.","Tạo ra lớp không khí cách nhiệt, hạn chế tối đa sự thất thoát năng lượng.","Để chứa được nhiều nước hơn."], ans:2, exp:"Hạn chế thất thoát nhiệt ra môi trường." },
+  { id:"c1_156", ch:1, num:156, q:"Dây tóc bóng đèn sợi đốt truyền thống thường dùng Wolfram vì:", opts:["Khối lượng riêng nhỏ.","Rẻ tiền.","Có nhiệt nóng chảy rất cao.","Dẫn điện tốt nhất."], ans:2, exp:"Nhiệt độ nóng chảy của Wolfram rất cao (~3422 °C)." },
+  { id:"c1_157", ch:1, num:157, q:"Tại sao lốp xe đạp bơm căng để ngoài nắng dễ bị nổ?", opts:["Do không khí trong lốp tự biến mất.","Do ánh sáng mặt trời làm hỏng van xe.","Nhiệt độ tăng làm các phân tử khí chuyển động mạnh, va chạm vào thành lốp nhiều hơn làm áp suất tăng vượt mức.","Do cao su bị nóng chảy."], ans:2, exp:"Nhiệt độ tăng làm áp suất khí trong lốp tăng mạnh." },
+  { id:"c1_158", ch:1, num:158, q:"Công thức ΔU = Q áp dụng cho quá trình nào dưới đây?", opts:["Quá trình hơ nóng vật rắn (bỏ qua sự nở vì nhiệt).","Quá trình cọ xát vật lên mặt nhám.","Quá trình hơ nóng khí trong xilanh có pit-tông tự do dãn nở.","Quá trình khí dãn nở đẩy pit-tông trong điều kiện cách nhiệt."], ans:0, exp:"Thể tích không đổi nên A = 0 → ΔU = Q." },
+  { id:"c1_159", ch:1, num:159, q:"Tại sao khi đun nước, các bọt khí lại xuất hiện từ đáy bình?", opts:["Do không khí từ bên ngoài chui vào.","Do nước bị phân huỷ thành Hydro và Oxy.","Do áp suất ở đáy bình nhỏ hơn mặt thoáng.","Do không khí hoà tan trong nước thoát ra và hơi nước hình thành tại các tâm ngưng kết."], ans:3, exp:"Không khí hòa tan thoát ra và hơi nước hóa hơi tại đáy bình (nơi nóng nhất)." },
+  { id:"c1_160", ch:1, num:160, q:"Nước là chất có sự ngoại lệ về cấu trúc phân tử khi chuyển từ rắn sang lỏng. Cụ thể là:", opts:["Khoảng cách phân tử ở thể lỏng nhỏ hơn ở thể rắn.","Nước đá không có cấu trúc tinh thể.","Phân tử nước bị phân huỷ khi nóng chảy.","Lực tương tác ở thể lỏng yếu hơn thể khí."], ans:0, exp:"Nước đá có cấu trúc tinh thể rỗng hơn nên khi tan, các phân tử xếp xít hơn (khối lượng riêng tăng ở 0–4 °C)." },
+  { id:"c1_161", ch:1, num:161, q:"Khi thổi vào một bát cháo nóng, cháo nhanh nguội đi là vì:", opts:["Ta đã đẩy lớp hơi nước trên bề mặt đi, làm quá trình bay hơi (thu nhiệt) diễn ra nhanh hơn.","Ta tạo ra sự đối lưu cưỡng bức làm tăng nhiệt độ mặt thoáng.","Hơi thở của ta lạnh.","Ta cung cấp thêm Oxy cho bát cháo."], ans:0, exp:"Gió thổi đẩy hơi nước đi làm quá trình bay hơi thu nhiệt nhanh hơn." },
+  { id:"c1_162", ch:1, num:162, q:"Trong biểu thức ΔU = A + Q, quy ước dấu nào sau đây là ĐÚNG?", opts:["Q > 0: Hệ toả nhiệt","A < 0: Hệ nhận công","A > 0: Hệ nhận công","Q < 0: Hệ nhận nhiệt"], ans:2, exp:"Nhận thì dương (Q > 0, A > 0)." },
+  { id:"c1_163", ch:1, num:163, q:"Nội năng của một vật bao gồm:", opts:["Chỉ bao gồm nhiệt lượng mà vật thu vào.","Chỉ bao gồm công mà vật thực hiện được.","Động năng của vật và thế năng của vật so với mặt đất.","Tổng động năng chuyển động nhiệt và thế năng tương tác của các phân tử."], ans:3, exp:"Tổng động năng và thế năng tương tác của các phân tử." },
+  { id:"c1_164", ch:1, num:164, q:"Trong thí nghiệm đo nhiệt hoá hơi riêng của nước, nếu không đậy nắp bình thì sai số xảy ra chủ yếu do:", opts:["Làm hỏng cân điện tử.","Nước không sôi được.","Nhiệt độ nước tăng quá cao.","Mất mát nhiệt lượng và khối lượng hơi nước thoát ra môi trường."], ans:3, exp:"Thất thoát nhiệt và hơi nước." },
+  { id:"c1_165", ch:1, num:165, q:"Tại sao khi ta thở vào lòng bàn tay trong mùa đông lại thấy ấm, nhưng thổi mạnh vào tay lại thấy mát?", opts:["Thở chậm truyền nhiệt từ hơi thở; thổi mạnh làm tăng tốc độ bay hơi nước trên da tay nên thấy mát.","Do cơ tay co giãn.","Do tâm lí của con người.","Do nhiệt độ hơi thở thay đổi."], ans:0, exp:"Thổi mạnh làm bay hơi ẩm trên da tay gây thu nhiệt làm mát." },
+  { id:"c1_166", ch:1, num:166, q:"Hiện tượng mặt đường nhựa vào mùa hè \"nhấp nháy\" như có nước là do:", opts:["Sự thay đổi chiết suất của lớp không khí sát mặt đất do bị nung nóng không đều (hiện tượng ảo ảnh).","Nhựa đường bị nóng chảy thành lỏng.","Nước dưới đất bốc lên.","Nhựa đường phản chiếu ánh sáng mặt trời."], ans:0, exp:"Ảo ảnh quang học do lớp không khí nóng sát mặt đường." },
+  { id:"c1_167", ch:1, num:167, q:"Nhiệt lượng cần thiết để làm nóng một vật KHÔNG phụ thuộc vào:", opts:["Bản chất của chất làm vật.","Hình dạng ban đầu của vật.","Khối lượng của vật.","Độ tăng nhiệt độ."], ans:1, exp:"Q = mcΔT không phụ thuộc hình dạng." },
+  { id:"c1_168", ch:1, num:168, q:"Hiện tượng các phân tử khí va chạm vào thành bình tạo ra áp suất được gọi là:", opts:["Sự truyền nhiệt.","Tác dụng lực của dòng phân tử.","Sự đối lưu.","Sự bay hơi."], ans:1, exp:"Tác dụng lực của các phân tử khí lên thành bình." },
+  { id:"c1_169", ch:1, num:169, q:"Khi nói về lực tương tác phân tử, phát biểu nào sau đây đúng?", opts:["Luôn tồn tại đồng thời cả lực hút và lực đẩy giữa các phân tử.","Chỉ tồn tại lực hút giữa các phân tử.","Lực tương tác phân tử chỉ xuất hiện khi các vật va chạm nhau.","Chỉ tồn tại lực đẩy giữa các phân tử."], ans:0, exp:"Luôn tồn tại đồng thời cả lực hút và lực đẩy." },
+  { id:"c1_170", ch:1, num:170, q:"Tại sao khi sản xuất tôn lợp nhà, người ta phải làm dạng gợn sóng mà không làm tấm phẳng?", opts:["Để nước mưa chảy nhanh hơn.","Để tấm tôn có thể co giãn vì nhiệt mà không làm hỏng cấu trúc mái.","Để giảm trọng lượng của tấm tôn.","Để tăng tính thẩm mỹ cho ngôi nhà."], ans:1, exp:"Giúp tôn co giãn nhiệt dễ dàng mà không làm biến dạng hay rách đinh mái." },
+  { id:"c1_171", ch:1, num:171, q:"Điểm ba của nước có nhiệt độ là bao nhiêu?", opts:["0 °C","0,01 °C","-273,15 °C","100 °C"], ans:1, exp:"0,01 °C (273,16 K)." },
+  { id:"c1_172", ch:1, num:172, q:"Chất rắn kết tinh có đặc điểm nào sau đây?", opts:["Các phân tử sắp xếp hỗn loạn.","Không có nhiệt độ nóng chảy xác định.","Ví dụ điển hình là thuỷ tinh và nhựa.","Có nhiệt độ nóng chảy xác định."], ans:3, exp:"Có nhiệt độ nóng chảy xác định." },
+  { id:"c1_173", ch:1, num:173, q:"Trong thí nghiệm đo nhiệt dung riêng, nếu nhiệt kế chạm vào đáy bình nhôm thì:", opts:["Kết quả đo sẽ chính xác hơn.","Không ảnh hưởng gì đến thí nghiệm.","Nhiệt kế sẽ bị hỏng.","Sai số tăng do nhiệt kế đo trực tiếp nhiệt độ của nguồn nhiệt thay vì nước."], ans:3, exp:"Nhiệt kế đo nhiệt độ đáy bình cao hơn nhiệt độ nước." },
+  { id:"c1_174", ch:1, num:174, q:"Quá trình truyền nhiệt bằng hình thức đối lưu chủ yếu xảy ra ở:", opts:["Chỉ trong chân không.","Chất rắn và chất lỏng.","Chất lỏng và chất khí.","Chất rắn và chân không."], ans:2, exp:"Chất lỏng và chất khí." },
+  { id:"c1_175", ch:1, num:175, q:"Tại sao chất rắn có hình dạng và thể tích xác định?", opts:["Vì các phân tử không chuyển động.","Vì các phân tử sắp xếp hoàn toàn ngẫu nhiên.","Vì lực tương tác rất mạnh giữ các phân tử ở các vị trí cân bằng xác định.","Vì lực tương tác phân tử rất yếu."], ans:2, exp:"Lực tương tác rất mạnh giữ phân tử dao động quanh VTCB xác định." },
+  { id:"c1_176", ch:1, num:176, q:"Nếu cung cấp cho hệ một nhiệt lượng 200 J và hệ sinh một công 50 J, độ biến thiên nội năng của hệ là:", opts:["-250 J","250 J","-150 J","150 J"], ans:3, exp:"Q = +200 J, A = -50 J → ΔU = 200 + (-50) = 150 J." },
+  { id:"c1_177", ch:1, num:177, q:"Trong hệ SI, đơn vị của nhiệt hoá hơi riêng là:", opts:["J","J/kg","J/kg.K","J.kg"], ans:1, exp:"J/kg." },
+  { id:"c1_178", ch:1, num:178, q:"Khi nhìn vào bảng số liệu nhiệt dung riêng trong SGK, tại sao nhiệt dung riêng của nước lại lớn hơn nhiều so với sắt?", opts:["Vì nước dễ bay hơi hơn.","Vì liên kết giữa các phân tử nước phức tạp hơn, cần nhiều năng lượng hơn để làm tăng động năng nhiệt.","Vì nước nặng hơn sắt.","Vì sắt là chất rắn kết tinh."], ans:1, exp:"Liên kết hydrogen giữa các phân tử nước làm nước có nhiệt dung riêng rất lớn." },
+  { id:"c1_179", ch:1, num:179, q:"Điều nào sau đây KHÔNG ĐÚNG khi nói về sự sôi?", opts:["Trong suốt quá trình sôi, nhiệt độ chất lỏng tiếp tục tăng.","Mỗi chất lỏng sôi ở một nhiệt độ xác định (ở áp suất chuẩn).","Nhiệt độ sôi phụ thuộc vào áp suất mặt thoáng.","Sự sôi là sự hoá hơi ở cả mặt thoáng và trong lòng chất lỏng."], ans:0, exp:"Trong suốt quá trình sôi, nhiệt độ chất lỏng không đổi." },
+  { id:"c1_180", ch:1, num:180, q:"Tại sao chất lỏng rất khó nén?", opts:["Vì khi nén, lực đẩy giữa các phân tử tăng lên rất mạnh.","Vì các phân tử lỏng không chuyển động.","Vì khoảng cách giữa các phân tử lỏng quá lớn.","Vì chất lỏng không có hình dạng xác định."], ans:0, exp:"Khoảng cách phân tử nhỏ, khi ép gần hơn lực đẩy tăng rất nhanh." },
+  { id:"c1_181", ch:1, num:181, q:"Trong thang nhiệt độ Kelvin, không có giá trị nhiệt độ âm vì:", opts:["Các nhà khoa học quy ước như vậy.","Tại 0 K, động năng phân tử đạt giá trị cực tiểu, không thể thấp hơn.","Để dễ tính toán hơn thang Celsius.","Do áp suất khí quyển luôn dương."], ans:1, exp:"0 K là trạng thái động năng chuyển động nhiệt cực tiểu." },
+  { id:"c1_182", ch:1, num:182, q:"Thang nhiệt độ Kelvin được gọi là thang nhiệt độ tuyệt đối vì:", opts:["Nó chia khoảng cách giữa nhiệt độ đóng băng và sôi của nước thành 100 phần.","Nó chính xác nhất trong các loại thang đo.","Nó dựa trên trạng thái nhiệt động thấp nhất có thể có trên lý thuyết.","Nó được sử dụng ở mọi quốc gia trên thế giới."], ans:2, exp:"Dựa trên độ không tuyệt đối." },
+  { id:"c1_183", ch:1, num:183, q:"Sự nóng chảy là quá trình chuyển thể từ:", opts:["Thể lỏng sang thể rắn.","Thể rắn sang thể lỏng.","Thể rắn sang thể khí.","Thể lỏng sang thể khí."], ans:1, exp:"Rắn → lỏng." },
+  { id:"c1_184", ch:1, num:184, q:"Trong quá trình nung nóng đẳng tích (thể tích không đổi) một lượng khí lí tưởng, độ biến thiên nội năng bằng:", opts:["Công hệ nhận được (ΔU = A)","Không (ΔU = 0)","Nhiệt lượng hệ toả ra (ΔU = -Q)","Nhiệt lượng hệ nhận được (ΔU = Q)"], ans:3, exp:"Đẳng tích: A = 0 → ΔU = Q." },
+  { id:"c1_185", ch:1, num:185, q:"Công thức chuyển đổi từ nhiệt độ Celsius (t) sang nhiệt độ Kelvin (T) là:", opts:["T = t - 273,15","T = t + 273,15","T = 1,8t + 32","T = 273,15 - t"], ans:1, exp:"T = t + 273,15." },
+  { id:"c1_186", ch:1, num:186, q:"Khi các phân tử ở rất gần nhau (khoảng cách nhỏ hơn kích thước phân tử), lực tương tác chủ đạo là:", opts:["Lực hút.","Lực đẩy.","Cả hai lực bằng nhau.","Không có lực nào."], ans:1, exp:"Khi r < r₀, lực đẩy mạnh hơn lực hút." },
+  { id:"c1_187", ch:1, num:187, q:"Đặc điểm nào sau đây thuộc về cấu trúc của chất khí?", opts:["Các phân tử ở rất gần nhau.","Khó nén do lực đẩy phân tử lớn.","Các phân tử chuyển động hỗn loạn không ngừng.","Có trật tự xa."], ans:2, exp:"Phân tử khí chuyển động hỗn loạn không ngừng." },
+  { id:"c1_188", ch:1, num:188, q:"Khi nói về sự nóng chảy và đông đặc, phát biểu nào sau đây là ĐÚNG?", opts:["Điểm nóng chảy luôn cao hơn điểm đông đặc.","Mọi chất đều dãn nở khi đông đặc.","Sự nóng chảy toả nhiệt ra môi trường.","Một chất tinh khiết nóng chảy ở nhiệt độ nào thì cũng đông đặc ở nhiệt độ đó."], ans:3, exp:"Ở cùng áp suất, chất kết tinh nóng chảy và đông đặc ở cùng một nhiệt độ." },
+  { id:"c1_189", ch:1, num:189, q:"Nhiệt độ không tuyệt đối (0 K) có ý nghĩa vi mô là gì?", opts:["Là lúc mọi chất đều hoá hơi.","Là lúc nước đóng băng hoàn toàn.","Là lúc các phân tử chuyển động hỗn loạn nhất.","Là lúc động năng chuyển động nhiệt của phân tử bằng không (hoặc tối thiểu)."], ans:3, exp:"Động năng chuyển động nhiệt của phân tử đạt cực tiểu." },
+  { id:"c1_190", ch:1, num:190, q:"Quá trình nào sau đây làm thay đổi nội năng bằng cách thực hiện công?", opts:["Phơi áo quần dưới nắng.","Thả một thỏi sắt nóng vào cốc nước lạnh.","Đun nồi nước trên bếp gas.","Cọ xát đồng xu lên mặt bàn làm đồng xu nóng lên."], ans:3, exp:"Cọ xát là thực hiện công." },
+  { id:"c1_191", ch:1, num:191, q:"Khi thực hiện công A lên hệ và hệ truyền nhiệt Q ra môi trường thì:", opts:["ΔU = A - |Q| (với Q < 0)","ΔU = Q - A","ΔU = A + Q","ΔU = |A| + |Q|"], ans:0, exp:"Nhận công (A > 0), tỏa nhiệt (Q < 0) → ΔU = A + Q = A - |Q|." },
+  { id:"c1_192", ch:1, num:192, q:"Tại sao các vùng gần biển thường có khí hậu ôn hoà hơn trong đất liền?", opts:["Vì nước biển có nhiệt dung riêng lớn, hấp thụ và toả nhiệt chậm.","Vì nước biển luôn chuyển động làm không khí mát mẻ.","Vì nước biển có nhiệt nóng chảy riêng nhỏ.","Vì bề mặt nước biển phản xạ toàn bộ ánh sáng mặt trời."], ans:0, exp:"Nước biển có nhiệt dung riêng lớn giúp điều hòa nhiệt độ." },
+  { id:"c1_193", ch:1, num:193, q:"Tại sao khi chạm tay vào miếng đồng ta cảm thấy lạnh hơn khi chạm vào miếng gỗ ở cùng nhiệt độ phòng (khoảng 25 °C)?", opts:["Miếng đồng có nhiệt độ thấp hơn miếng gỗ.","Đồng dẫn nhiệt tốt hơn, lấy nhiệt từ tay ta nhanh hơn.","Nhiệt dung riêng của đồng lớn hơn gỗ.","Miếng gỗ toả nhiệt vào tay ta."], ans:1, exp:"Đồng dẫn nhiệt nhanh nên rút nhiệt từ tay nhanh hơn gỗ." },
+  { id:"c1_194", ch:1, num:194, q:"Hiện tượng \"đóng băng bề mặt\" của hồ nước vào mùa đông nhưng cá vẫn sống được ở dưới đáy là do:", opts:["Băng toả nhiệt làm ấm nước bên dưới.","Cá có khả năng chịu lạnh giỏi.","Nước có khối lượng riêng lớn nhất ở 4 °C nên lớp nước ấm hơn nằm ở dưới đáy.","Băng cách nhiệt hoàn toàn với môi trường."], ans:2, exp:"Nước có D lớn nhất ở 4 °C nên nước 4 °C chìm xuống đáy hồ." },
+  { id:"c1_195", ch:1, num:195, q:"Đơn vị của nhiệt dung riêng trong hệ SI là:", opts:["J/K","J/kg","J/(kg.K)","Cal/g"], ans:2, exp:"J/(kg.K)." },
+  { id:"c1_196", ch:1, num:196, q:"Các phân tử chất lỏng dao động quanh các vị trí cân bằng:", opts:["Chỉ di chuyển khi có dòng đối lưu.","Cố định tuyệt đối.","Có thể di chuyển (vị trí cân bằng không cố định).","Giống hệt như chất khí."], ans:2, exp:"Vị trí cân bằng có thể dịch chuyển." },
+  { id:"c1_197", ch:1, num:197, q:"1 calo (cal) xấp xỉ bằng bao nhiêu Jun (J)?", opts:["4,186 J","1000 J","3,6.10⁶ J","1 J"], ans:0, exp:"1 cal ≈ 4,186 J." },
+  { id:"c1_198", ch:1, num:198, q:"Tại sao vào mùa đông, khi ta hà hơi vào mặt kính cửa sổ, mặt kính lại bị mờ đi?", opts:["Do hơi thở làm kính bị nóng chảy.","Hơi nước trong hơi thở gặp mặt kính lạnh nên ngưng tụ thành những hạt nước li ti.","Do kính hấp thụ CO₂ từ hơi thở.","Do bụi trong hơi thở bám vào kính."], ans:1, exp:"Hơi nước ngưng tụ trên mặt kính lạnh." },
+  { id:"c1_199", ch:1, num:199, q:"Khi một khối khí trong xilanh dãn nở đẩy pit-tông lên, ta nói khối khí đang:", opts:["Thực hiện công (A < 0)","Nhận công (A > 0)","Toả nhiệt (Q < 0)","Nhận nhiệt (Q > 0)"], ans:0, exp:"Thực hiện công (A < 0)." },
+  { id:"c1_200", ch:1, num:200, q:"Tại sao nhiệt độ của cơ thể người bình thường luôn duy trì quanh mức 37 °C?", opts:["Do cơ thể không trao đổi nhiệt với môi trường.","Do tim đập toả ra nhiệt lượng cố định.","Do cơ thể là một vật cách nhiệt hoàn hảo.","Do sự cân bằng giữa quá trình sinh nhiệt (nội năng từ thức ăn) và toả nhiệt (qua da, mồ hôi)."], ans:3, exp:"Cân bằng giữa sinh nhiệt và tỏa nhiệt." },
+
+  // ==================== CHƯƠNG II – KHÍ LÍ TƯỞNG (CÂU 1 → 50) ====================
+  { id:"c2_1", ch:2, num:1, q:"Hằng số khí lí tưởng R có giá trị xấp xỉ bằng:", opts:["6,02.10²³.","1,38.10⁻²³ J/K.","8,31 J/(mol.K).","9,81."], ans:2, exp:"R ≈ 8,31 J/(mol.K)." },
+  { id:"c2_2", ch:2, num:2, q:"Điểm khác biệt giữa mô hình khí lí tưởng và khí thực trở nên rõ rệt nhất khi:", opts:["Khí thực được đựng trong bình bằng kim loại.","Khí thực ở gần điều kiện bị hoá lỏng.","Khí thực ở áp suất rất thấp.","Khí thực ở nhiệt độ rất cao."], ans:1, exp:"Khi áp suất cao, nhiệt độ thấp (gần hóa lỏng), lực tương tác và kích thước phân tử không còn bỏ qua được." },
+  { id:"c2_3", ch:2, num:3, q:"Mối liên hệ giữa thể tích và nhiệt độ tuyệt đối trong quá trình đẳng áp được xác định bởi:", opts:["Định luật Gay-Lussac.","Nguyên lí 1 Nhiệt động lực học.","Định luật Boyle.","Định luật Charles."], ans:3, exp:"Theo SGK mới (Chân trời sáng tạo), định luật Charles mô tả quá trình đẳng áp (V/T = const)." },
+  { id:"c2_4", ch:2, num:4, q:"Một bình chứa khí có thể tích không đổi. Nếu rút bớt một nửa số phân tử khí ra ngoài và giữ nguyên nhiệt độ thì áp suất trong bình:", opts:["Không thay đổi.","Giảm đi một nửa.","Bằng không.","Tăng gấp đôi."], ans:1, exp:"p tỉ lệ thuận với mật độ phân tử n = N/V → giảm một nửa." },
+  { id:"c2_5", ch:2, num:5, q:"Khí lí tưởng khác khí thực ở điểm quan trọng nào sau đây?", opts:["Khí lí tưởng bỏ qua kích thước phân tử và lực tương tác khi không va chạm.","Khí lí tưởng có khối lượng, khí thực thì không.","Khí lí tưởng chỉ tồn tại ở nhiệt độ rất cao.","Khí thực tuân thủ tuyệt đối các định luật Boyle và Charles."], ans:0, exp:"Định nghĩa mô hình khí lí tưởng." },
+  { id:"c2_6", ch:2, num:6, q:"Nếu một lượng khí dãn nở đẳng nhiệt thì năng lượng mà nó nhận từ bên ngoài (nhiệt lượng) sẽ:", opts:["Biến mất hoàn toàn.","Làm giảm áp suất mà không sinh công.","Làm tăng nội năng của khí.","Chuyển hoá hoàn toàn thành công dãn nở."], ans:3, exp:"Đẳng nhiệt ΔU = 0 → Q = -A (nhiệt nhận vào chuyển thành công dãn nở)." },
+  { id:"c2_7", ch:2, num:7, q:"Số Avogadro (N_A) cho biết:", opts:["Thể tích của 1 mol khí ở điều kiện chuẩn.","Khối lượng của một phân tử.","Số phân tử có trong 1 kg chất đó.","Số phân tử hoặc nguyên tử có trong 1 mol chất."], ans:3, exp:"Số hạt trong 1 mol chất (≈ 6,02·10²³ mol⁻¹)." },
+  { id:"c2_8", ch:2, num:8, q:"Nội năng của khí lí tưởng chỉ phụ thuộc vào:", opts:["Nhiệt độ tuyệt đối.","Hình dạng bình chứa.","Áp suất.","Thể tích."], ans:0, exp:"Chỉ phụ thuộc nhiệt độ tuyệt đối T." },
+  { id:"c2_9", ch:2, num:9, q:"Trạng thái của một lượng khí được xác định bởi các thông số trạng thái nào?", opts:["Nhiệt độ (t), Khối lượng riêng (D), Áp suất (p).","Thể tích (V), Vận tốc (v), Độ cao (h).","Áp suất (p), Khối lượng (m), Diện tích (S).","Áp suất (p), Thể tích (V), Nhiệt độ tuyệt đối (T)."], ans:3, exp:"3 thông số trạng thái: p, V, T." },
+  { id:"c2_10", ch:2, num:10, q:"Đặc điểm của các phân tử khí lí tưởng khi va chạm vào thành bình là:", opts:["Va chạm hoàn toàn đàn hồi (không mất mát động năng).","Bị dính vào thành bình.","Làm thành bình bị biến dạng vĩnh viễn.","Va chạm không đàn hồi."], ans:0, exp:"Va chạm hoàn toàn đàn hồi." },
+  { id:"c2_11", ch:2, num:11, q:"Hằng số Boltzmann (k) có ý nghĩa gì trong thuyết động học phân tử?", opts:["Liên kết giữa nhiệt độ tuyệt đối và động năng trung bình của phân tử.","Là một hằng số chỉ dùng cho hóa học.","Đặc trưng cho độ cứng của thành bình.","Liên kết giữa áp suất và thể tích."], ans:0, exp:"E_đ = (3/2)kT." },
+  { id:"c2_12", ch:2, num:12, q:"Trong quá trình đẳng nhiệt của một lượng khí xác định, nếu thể tích giảm thì:", opts:["Áp suất bằng không.","Áp suất không đổi.","Áp suất giảm.","Áp suất tăng."], ans:3, exp:"Theo định luật Boyle, p tỉ lệ nghịch với V." },
+  { id:"c2_13", ch:2, num:13, q:"Đường biểu diễn quá trình đẳng nhiệt trong hệ toạ độ (p, V) là:", opts:["Đường tròn.","Đường thẳng đi qua gốc toạ độ.","Đường hyperbol.","Đường thẳng song song với trục V."], ans:2, exp:"Đường hyperbol." },
+  { id:"c2_14", ch:2, num:14, q:"Phương trình trạng thái của khí lí tưởng (Phương trình Clapeyron) thiết lập mối quan hệ giữa:", opts:["Khối lượng và thể tích.","p và V.","V và T.","Cả ba thông số p, V và T của một lượng khí xác định."], ans:3, exp:"pV / T = const (pV = nRT)." },
+  { id:"c2_15", ch:2, num:15, q:"Đơn vị của nhiệt độ trong các định luật về khí lí tưởng bắt buộc phải là:", opts:["Độ Celsius (°C).","Độ Kelvin (K).","Đơn vị nào cũng được.","Độ Fahrenheit (°F)."], ans:1, exp:"Độ Kelvin (K)." },
+  { id:"c2_16", ch:2, num:16, q:"Định luật Charles (Sác-lơ) áp dụng cho quá trình nào?", opts:["Khí thực.","Đẳng áp.","Đẳng nhiệt.","Đẳng tích."], ans:1, exp:"Theo SGK mới (Chân trời sáng tạo), định luật Charles áp dụng cho quá trình đẳng áp (V/T = const)." },
+  { id:"c2_17", ch:2, num:17, q:"Trong quá trình đẳng áp, nếu nhiệt độ tuyệt đối của khối khí tăng gấp đôi thì:", opts:["Áp suất tăng gấp đôi.","Nội năng không đổi.","Thể tích tăng gấp đôi.","Thể tích giảm một nửa."], ans:2, exp:"V tỉ lệ thuận với T." },
+  { id:"c2_18", ch:2, num:18, q:"Khối lượng mol của một chất là:", opts:["Tổng số proton trong hạt nhân.","Khối lượng của một nguyên tử chất đó.","Khối lượng của một mol chất đó tính bằng gam.","Thể tích của một mol chất đó."], ans:2, exp:"Khối lượng của 1 mol chất (g/mol hoặc kg/kmol)." },
+  { id:"c2_19", ch:2, num:19, q:"Lực tương tác giữa các phân tử khí lí tưởng được giả thiết như thế nào?", opts:["Tương tác tỉ lệ thuận với khối lượng phân tử.","Luôn có lực đẩy rất mạnh.","Chỉ tương tác khi va chạm, bình thường lực tương tác không đáng kể.","Luôn có lực hút rất mạnh."], ans:2, exp:"Chỉ tương tác khi va chạm." },
+  { id:"c2_20", ch:2, num:20, q:"Trong hệ toạ độ (p, T), đường đẳng tích là đường thẳng đi qua gốc toạ độ. Điều này có nghĩa là:", opts:["Áp suất tỉ lệ nghịch với nhiệt độ tuyệt đối.","Nhiệt độ luôn bằng 0.","Áp suất tỉ lệ thuận với nhiệt độ tuyệt đối.","Áp suất không phụ thuộc vào nhiệt độ."], ans:2, exp:"p ~ T." },
+  { id:"c2_21", ch:2, num:21, q:"Một hệ quả của thuyết động học phân tử là áp suất khí tỉ lệ thuận với:", opts:["Mật độ phân tử và động năng trung bình của chúng.","Thời gian quan sát.","Thể tích của bình chứa.","Bình phương khối lượng phân tử."], ans:0, exp:"p = (2/3)·μ·E_đ." },
+  { id:"c2_22", ch:2, num:22, q:"Quá trình biến đổi trạng thái trong đó nhiệt độ được giữ không đổi gọi là:", opts:["Quá trình đoạn nhiệt.","Quá trình đẳng tích.","Quá trình đẳng áp.","Quá trình đẳng nhiệt."], ans:3, exp:"Quá trình đẳng nhiệt." },
+  { id:"c2_23", ch:2, num:23, q:"Hiện tượng khuếch tán giữa hai chất khí xảy ra nhanh hơn khi:", opts:["Nhiệt độ tăng.","Khối lượng phân tử tăng.","Áp suất tăng.","Thể tích bình chứa giảm."], ans:0, exp:"Nhiệt độ tăng → phân tử chuyển động nhanh hơn → khuếch tán nhanh." },
+  { id:"c2_24", ch:2, num:24, q:"Nếu giữ nguyên áp suất, khi giảm nhiệt độ tuyệt đối thì thể tích của khối khí sẽ:", opts:["Biến thiên hỗn loạn.","Không đổi.","Giảm xuống.","Tăng lên."], ans:2, exp:"V tỉ lệ thuận với T." },
+  { id:"c2_25", ch:2, num:25, q:"\"Độ không tuyệt đối\" (0 K) là trạng thái mà theo thuyết động học:", opts:["Áp suất khí đạt giá trị 1 atm.","Chuyển động nhiệt của các phân tử dừng lại.","Các phân tử khí đạt vận tốc tối đa.","Thể tích của khí đạt giá trị lớn nhất."], ans:1, exp:"Chuyển động nhiệt dừng lại (động năng trung bình bằng 0)." },
+  { id:"c2_26", ch:2, num:26, q:"Khi các phân tử khí va chạm vào thành bình, chúng gây ra:", opts:["Điện tích cho thành bình.","Sự nóng chảy của thành bình.","Nhiệt lượng.","Áp suất lên thành bình."], ans:3, exp:"Áp suất lên thành bình." },
+  { id:"c2_27", ch:2, num:27, q:"Quá trình đẳng tích là quá trình biến đổi trạng thái trong đó:", opts:["Áp suất không thay đổi.","Khối lượng khí không thay đổi.","Thể tích không thay đổi.","Nhiệt độ không thay đổi."], ans:2, exp:"Thể tích V không đổi." },
+  { id:"c2_28", ch:2, num:28, q:"Trong một bình kín chứa hỗn hợp nhiều loại khí không phản ứng hóa học, áp suất tổng cộng của bình bằng:", opts:["Áp suất của loại khí có khối lượng lớn nhất.","Tổng áp suất riêng phần của các khí thành phần (Định luật Dalton).","Trung bình cộng áp suất của các loại khí.","Hiệu áp suất của khí nặng nhất và nhẹ nhất."], ans:1, exp:"Định luật Dalton về áp suất riêng phần." },
+  { id:"c2_29", ch:2, num:29, q:"Nếu ta tăng gấp đôi nhiệt độ tuyệt đối và tăng gấp đôi thể tích của một khối khí lí tưởng thì áp suất sẽ:", opts:["Giảm một nửa.","Không thay đổi.","Tăng gấp đôi.","Tăng gấp bốn."], ans:1, exp:"p = nRT/V → T tăng 2, V tăng 2 → p không đổi." },
+  { id:"c2_30", ch:2, num:30, q:"Một mol của bất kỳ chất khí nào ở điều kiện tiêu chuẩn (0 °C, 1 atm) đều chiếm thể tích:", opts:["24,79 lít.","100 lít.","22,4 lít.","1 lít."], ans:2, exp:"Ở đktc (0 °C, 1 atm): 22,4 lít (còn ở đkc 25 °C, 1 bar là 24,79 lít)." },
+  { id:"c2_31", ch:2, num:31, q:"Theo mô hình động học phân tử chất khí, các phân tử khí được coi là:", opts:["Những khối cầu có kích thước lớn.","Các chất điểm, có kích thước rất nhỏ so với khoảng cách giữa chúng.","Những hạt có hình dạng thay đổi liên tục.","Các vật thể luôn đứng yên trong bình chứa."], ans:1, exp:"Coi như chất điểm." },
+  { id:"c2_32", ch:2, num:32, q:"Quá trình đẳng áp là quá trình biến đổi trạng thái trong đó:", opts:["Nhiệt độ được giữ không đổi.","Áp suất được giữ không đổi.","Thể tích được giữ không đổi.","Cả ba thông số đều thay đổi."], ans:1, exp:"Áp suất p không đổi." },
+  { id:"c2_33", ch:2, num:33, q:"Khi nào khí thực có thể coi gần đúng là khí lí tưởng?", opts:["Ở áp suất thấp và nhiệt độ cao.","Ở áp suất rất cao và nhiệt độ rất thấp.","Ở nhiệt độ 0 độ C.","Khi khí thực bị nén lỏng."], ans:0, exp:"Áp suất thấp và nhiệt độ cao." },
+  { id:"c2_34", ch:2, num:34, q:"Áp suất của một lượng khí trong bình kín tỉ lệ với:", opts:["Cả ba yếu tố trên.","Tốc độ chuyển động của các phân tử.","Số lượng phân tử khí có trong bình.","Tần số va chạm của các phân tử vào thành bình."], ans:0, exp:"Phụ thuộc mật độ, tốc độ (động năng) và tần suất va chạm." },
+  { id:"c2_35", ch:2, num:35, q:"Khi dãn nở khí đẳng áp, nội năng của khối khí thường:", opts:["Tăng lên (vì nhiệt độ tăng).","Không thay đổi.","Giảm xuống.","Bằng không."], ans:0, exp:"Đẳng áp: V tăng → T tăng → nội năng tăng." },
+  { id:"c2_36", ch:2, num:36, q:"Trong quá trình đẳng tích của một lượng khí xác định, khi nhiệt độ tuyệt đối tăng thì:", opts:["Áp suất khí giảm.","Thể tích khí tăng theo.","Các phân tử khí ngừng va chạm.","Áp suất khí tăng."], ans:3, exp:"p tỉ lệ thuận với T." },
+  { id:"c2_37", ch:2, num:37, q:"Phương trình trạng thái pV = nRT cho thấy áp suất p phụ thuộc vào:", opts:["Cả ba yếu tố trên.","Lượng chất (n)","Nhiệt độ tuyệt đối (T)","Thể tích (V)"], ans:0, exp:"Phụ thuộc n, T và V." },
+  { id:"c2_38", ch:2, num:38, q:"Động năng trung bình của các phân tử khí lí tưởng:", opts:["Chỉ phụ thuộc vào bản chất loại khí (oxi, hydro...).","Không phụ thuộc vào nhiệt độ.","Tỉ lệ nghịch với áp suất khí.","Tỉ lệ thuận với nhiệt độ tuyệt đối của khối khí."], ans:3, exp:"E_đ = (3/2)kT tỉ lệ thuận với T." },
+  { id:"c2_39", ch:2, num:39, q:"Chuyển động của các phân tử khí là chuyển động:", opts:["Theo các đường tròn đồng tâm.","Dao động quanh một vị trí cân bằng cố định.","Hỗn loạn, không ngừng và phụ thuộc vào nhiệt độ.","Theo một hướng xác định từ nơi nóng sang nơi lạnh."], ans:2, exp:"Hỗn loạn, không ngừng và phụ thuộc nhiệt độ." },
+  { id:"c2_40", ch:2, num:40, q:"Chuyển động Brown của các hạt bụi trong không khí gián tiếp chứng minh điều gì?", opts:["Trái Đất có lực hấp dẫn.","Các phân tử không khí chuyển động hỗn loạn không ngừng.","Không khí là một môi trường liên tục.","Hạt bụi có khả năng tự di chuyển."], ans:1, exp:"Chứng minh các phân tử khí chuyển động hỗn loạn không ngừng." },
+  { id:"c2_41", ch:2, num:41, q:"Tại sao khi bơm xe đạp, ta thấy lốp xe căng lên?", opts:["Vì cao su tự dãn nở khi gặp không khí.","Vì ta đưa thêm phân tử khí vào, làm tăng mật độ và số va chạm lên thành lốp.","Vì áp suất khí quyển bên ngoài giảm xuống.","Vì không khí làm lốp xe nóng chảy."], ans:1, exp:"Tăng số phân tử khí → tăng áp suất lên thành lốp." },
+  { id:"c2_42", ch:2, num:42, q:"Khi nén một khối khí đẳng nhiệt, đồ thị p-V cho thấy đường đẳng nhiệt ở nhiệt độ cao hơn sẽ:", opts:["Trùng với đường ở nhiệt độ thấp.","Là một đường thẳng đứng.","Nằm gần gốc toạ độ hơn.","Nằm xa gốc toạ độ hơn."], ans:3, exp:"pV = nRT → T càng cao đường hyperbol càng xa gốc tọa độ." },
+  { id:"c2_43", ch:2, num:43, q:"Khi thổi vào một quả bóng bay, quả bóng to dần là do:", opts:["Cao su của bóng tự dãn ra khi gặp hơi người.","Áp suất khí quyển bên ngoài tăng lên.","Số lượng phân tử khí tăng dẫn đến áp suất khí trong bóng thắng lực đàn hồi và áp suất ngoài.","Nhiệt độ không khí trong bóng tăng."], ans:2, exp:"Tăng lượng khí làm áp suất trong bóng thắng áp suất ngoài và lực đàn hồi." },
+  { id:"c2_44", ch:2, num:44, q:"Tại sao áp suất khí quyển lại giảm khi lên cao?", opts:["Vì trên cao nhiệt độ cao hơn.","Vì mật độ phân tử khí giảm dần và trọng lực tác dụng lên các phân tử khí yếu hơn.","Vì không còn lực tương tác phân tử.","Vì các phân tử khí trên cao chuyển động chậm hơn."], ans:1, exp:"Lên cao mật độ không khí giảm dần." },
+  { id:"c2_45", ch:2, num:45, q:"Khi nhiệt độ của khối khí tăng lên, vận tốc của các phân tử khí sẽ:", opts:["Giảm đi vì va chạm nhiều hơn.","Không thay đổi nếu áp suất không đổi.","Luôn bằng vận tốc ánh sáng.","Tăng lên, dẫn đến va chạm mạnh hơn vào thành bình."], ans:3, exp:"Nhiệt độ tăng → vận tốc phân tử tăng." },
+  { id:"c2_46", ch:2, num:46, q:"Theo thuyết động học phân tử, nhiệt độ của vật càng cao thì:", opts:["Lực hút giữa các phân tử càng mạnh.","Các phân tử cấu tạo nên vật có kích thước càng lớn.","Tốc độ chuyển động nhiệt của các phân tử càng lớn.","Khoảng cách giữa các phân tử càng nhỏ."], ans:2, exp:"Tốc độ chuyển động nhiệt càng lớn." },
+  { id:"c2_47", ch:2, num:47, q:"Tại sao không thể đạt tới nhiệt độ không tuyệt đối?", opts:["Vì thang Kelvin không cho phép.","Vì nhiệt độ đó quá nóng.","Vì máy làm lạnh hiện nay chưa đủ mạnh.","Vì đó là giới hạn mà chuyển động nhiệt dừng lại, trái với bản chất của vật chất."], ans:3, exp:"Giới hạn lí thuyết bất khả đạt." },
+  { id:"c2_48", ch:2, num:48, q:"Đường đẳng tích trong hệ toạ độ (p, T) có dạng:", opts:["Đường hyperbol.","Đường thẳng cắt trục p tại giá trị áp suất khí quyển.","Đường thẳng kéo dài đi qua gốc toạ độ.","Đường thẳng song song với trục p."], ans:2, exp:"Đường thẳng kéo dài đi qua gốc tọa độ O." },
+  { id:"c2_49", ch:2, num:49, q:"Đường đẳng áp trong hệ toạ độ (V, T) là:", opts:["Đường thẳng kéo dài đi qua gốc toạ độ.","Đường cong parabol.","Đường hyperbol.","Đường nằm ngang."], ans:0, exp:"Đường thẳng kéo dài đi qua gốc tọa độ O." },
+  { id:"c2_50", ch:2, num:50, q:"Định luật Boyle (Bôi-lơ) mô tả mối quan hệ giữa:", opts:["Thể tích và nhiệt độ khi áp suất không đổi.","Khối lượng và áp suất.","Áp suất và thể tích khi nhiệt độ không đổi.","Áp suất và nhiệt độ khi thể tích không đổi."], ans:2, exp:"p và V trong quá trình đẳng nhiệt." }
+];
+
+// ==================== QUẢN LÝ TRẠNG THÁI ====================
+const STORAGE_KEY = "vatli12_review_v1";
+let state = {
+  chapter: "all",       // "all" | 1 | 2
+  status: "all",        // "all" | "unanswered" | "correct" | "wrong" | "starred"
+  mode: "practice",     // "practice" | "exam"
+  search: "",
+  submitted: false,
+  answers: {},          // { [qId]: 0..3 }
+  checked: {},          // { [qId]: true }
+  starred: {},          // { [qId]: true }
+  theme: "light"
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// ==================== LOGIC CHẤM & LỌC ====================
+function getStats() {
+  let done = 0, right = 0, wrong = 0, starCount = 0;
+  QUESTIONS.forEach(q => {
+    if (state.starred[q.id]) starCount++;
+    const ans = state.answers[q.id];
+    if (ans !== undefined) {
+      done++;
+      if (state.checked[q.id]) {
+        if (ans === q.ans) right++;
+        else wrong++;
+      }
+    }
+  });
+  const score10 = QUESTIONS.length > 0 ? (right / QUESTIONS.length) * 10 : 0;
+  return { done, right, wrong, starCount, score10, total: QUESTIONS.length };
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  const kw = state.search.trim().toLowerCase();
+
+  const filtered = QUESTIONS.filter(q => {
+    if (state.chapter !== "all" && q.ch !== state.chapter) return false;
+
+    const ans = state.answers[q.id];
+    const isChecked = !!state.checked[q.id];
+    const isRight = isChecked && ans === q.ans;
+    const isWrong = isChecked && ans !== undefined && ans !== q.ans;
+
+    if (state.status === "unanswered" && ans !== undefined) return false;
+    if (state.status === "correct" && !isRight) return false;
+    if (state.status === "wrong" && !isWrong) return false;
+    if (state.status === "starred" && !state.starred[q.id]) return false;
+
+    if (kw) {
+      const fullText = (`câu ${q.num} ${q.q} ${q.opts.join(" ")}`).toLowerCase();
+      if (!fullText.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="q-card" style="text-align:center;padding:38px 20px;color:var(--muted);">
+        ${state.status === "starred"
+          ? "⭐ Hiện chưa có câu nào được đánh dấu sao!"
+          : "Không tìm thấy câu hỏi nào phù hợp bộ lọc hiện tại."}
+      </div>`;
+    return;
+  }
+
+  let html = "";
+  let lastCh = null;
+  const chTitle = { 1: "🔥 CHƯƠNG I – VẬT LÍ NHIỆT (199 câu)", 2: "💨 CHƯƠNG II – KHÍ LÍ TƯỞNG (50 câu)" };
+
+  filtered.forEach(q => {
+    if (q.ch !== lastCh) {
+      html += `
+        <div class="section-divider">
+          <strong style="font-size:15px;">${chTitle[q.ch]}</strong>
+          <span style="font-size:12px;opacity:0.9;">Hiển thị ${filtered.filter(x => x.ch === q.ch).length} câu</span>
+        </div>`;
+      lastCh = q.ch;
+    }
+
+    const userAns = state.answers[q.id];
+    const isChecked = !!state.checked[q.id];
+    const isRight = isChecked && userAns === q.ans;
+    const isWrong = isChecked && userAns !== undefined && userAns !== q.ans;
+    const isStarred = !!state.starred[q.id];
+
+    let cardCls = "q-card";
+    if (isRight) cardCls += " correct-card";
+    else if (isWrong) cardCls += " wrong-card";
+    if (isStarred) cardCls += " starred-card";
+
+    html += `<div class="${cardCls}">`;
+    html += `
+      <div class="q-top">
+        <div class="q-meta">
+          <span class="q-num">Chương ${q.ch === 1 ? "I" : "II"} • Câu ${q.num}</span>
+          ${isRight ? `<span class="badge-status status-ok">✓ Chính xác</span>` : ""}
+          ${isWrong ? `<span class="badge-status status-bad">✗ Sai (Đã tự đánh dấu ★)</span>` : ""}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          ${userAns !== undefined ? `<button class="btn btn-sm" data-reset-one="${q.id}" title="Xóa đáp án câu này để làm lại">↺ Làm lại</button>` : ""}
+          <button class="star-btn ${isStarred ? "starred" : ""}" data-star="${q.id}" title="Đánh dấu sao / Bỏ sao">
+            ${isStarred ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
+          </button>
+        </div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-grid">
+    `;
+
+    q.opts.forEach((opt, idx) => {
+      let optCls = "option-btn";
+      if (isChecked) {
+        if (idx === q.ans) optCls += " opt-correct";
+        else if (idx === userAns) optCls += " opt-wrong";
+      } else if (userAns === idx) {
+        optCls += " selected";
+      }
+      html += `
+        <button class="${optCls}" data-q="${q.id}" data-idx="${idx}">
+          <strong>${"ABCD"[idx]}.</strong><span>${opt}</span>
+        </button>`;
+    });
+
+    html += `</div>`;
+    if (isChecked) {
+      html += `<div class="exp-box show"><b>Đáp án đúng: ${"ABCD"[q.ans]}</b> — ${q.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  attachCardListeners();
+}
+
+function attachCardListeners() {
+  document.querySelectorAll("[data-q]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.q;
+      const idx = Number(btn.dataset.idx);
+      const q = QUESTIONS.find(x => x.id === id);
+
+      state.answers[id] = idx;
+      if (state.mode === "practice") {
+        state.checked[id] = true;
+        // CÂU LÀM SAI TỰ ĐỘNG ĐÁNH DẤU SAO
+        if (idx !== q.ans) {
+          state.starred[id] = true;
+        }
+      }
+      saveState();
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll("[data-star]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.star;
+      if (state.starred[id]) delete state.starred[id];
+      else state.starred[id] = true;
+      saveState();
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll("[data-reset-one]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.resetOne;
+      delete state.answers[id];
+      delete state.checked[id];
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function updateUIStats() {
+  const s = getStats();
+  document.getElementById("statDone").textContent = `${s.done} / ${s.total}`;
+  document.getElementById("progressBar").style.width = `${Math.round((s.done / s.total) * 100)}%`;
+  document.getElementById("statRight").textContent = s.right;
+  document.getElementById("statWrong").textContent = s.wrong;
+  document.getElementById("statStar").textContent = `${s.starCount} ★`;
+  document.getElementById("statScore").textContent = `${s.score10.toFixed(2)} đ`;
+  document.getElementById("starFilterPill").textContent = `⭐ Đánh dấu sao (${s.starCount})`;
+
+  const c1Done = QUESTIONS.filter(q => q.ch === 1 && state.answers[q.id] !== undefined).length;
+  const c2Done = QUESTIONS.filter(q => q.ch === 2 && state.answers[q.id] !== undefined).length;
+  document.getElementById("nb-all").textContent = `${s.done}/249`;
+  document.getElementById("nb-1").textContent = `${c1Done}/199`;
+  document.getElementById("nb-2").textContent = `${c2Done}/50`;
+
+  // Hiển thị thanh công cụ xóa tiến độ riêng các câu đánh dấu sao
+  const starPanel = document.getElementById("starPanel");
+  if (state.status === "starred" || s.starCount > 0) {
+    starPanel.classList.add("show");
+    document.getElementById("starPanelTitle").textContent =
+      `⭐ Đang có ${s.starCount} câu đánh dấu sao (gồm câu làm sai & tự đánh dấu)`;
+  } else {
+    starPanel.classList.remove("show");
+  }
+
+  // Banner kết quả thi thử
+  const banner = document.getElementById("examBanner");
+  if (state.submitted) {
+    banner.classList.add("show");
+    document.getElementById("examScoreBig").textContent = `${s.score10.toFixed(2)} / 10 điểm (${s.right}/${s.total} câu đúng)`;
+    document.getElementById("examDetail").textContent =
+      `Đã làm ${s.done} câu (Đúng: ${s.right}, Sai: ${s.wrong}). Toàn bộ các câu làm sai đã được tự động đánh dấu ★.`;
+  } else {
+    banner.classList.remove("show");
+  }
+}
+
+function renderAll() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+  document.getElementById("modeHint").textContent = state.mode === "practice"
+    ? "Chọn đáp án để chấm ngay. Câu làm sai sẽ tự động được đánh dấu sao (★)."
+    : "Làm bài xong bấm \"Nộp bài & Chấm điểm\". Câu làm sai sẽ tự đánh dấu sao (★).";
+
+  document.querySelectorAll("#chapterNav .nav-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.ch === String(state.chapter));
+  });
+  document.querySelectorAll("#statusFilters .pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.status === state.status);
+  });
+
+  renderQuestions();
+  updateUIStats();
+}
+
+// ==================== SỰ KIỆN ĐIỀU KHIỂN ====================
+document.getElementById("themeToggle").onclick = () => {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  saveState(); renderAll();
+};
+
+document.querySelectorAll(".mode-btn").forEach(b => {
+  b.onclick = () => { state.mode = b.dataset.mode; saveState(); renderAll(); };
+});
+
+document.querySelectorAll("#chapterNav .nav-item").forEach(b => {
+  b.onclick = () => {
+    state.chapter = b.dataset.ch === "all" ? "all" : Number(b.dataset.ch);
+    saveState(); renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+});
+
+document.querySelectorAll("#statusFilters .pill").forEach(p => {
+  p.onclick = () => { state.status = p.dataset.status; saveState(); renderAll(); };
+});
+
+document.getElementById("searchInput").oninput = (e) => {
+  state.search = e.target.value;
+  renderQuestions();
+};
+
+// CHỈ XÓA TIẾN ĐỘ CỦA CÁC CÂU ĐÁNH DẤU SAO (GIỮ NGUYÊN CÁC CÂU KHÁC)
+document.getElementById("resetStarProgressBtn").onclick = () => {
+  const starIds = Object.keys(state.starred).filter(id => state.starred[id]);
+  if (starIds.length === 0) {
+    alert("Hiện chưa có câu nào được đánh dấu sao.");
+    return;
+  }
+  if (!confirm(`Xóa đáp án đã chọn của ${starIds.length} câu đánh dấu sao để làm lại?\n(Tiến độ của tất cả các câu không đánh dấu sao vẫn được giữ nguyên!)`)) {
+    return;
+  }
+  starIds.forEach(id => {
+    delete state.answers[id];
+    delete state.checked[id];
+  });
+  state.submitted = false;
+  saveState();
+  renderAll();
+};
+
+// BỎ SAO CÁC CÂU ĐÃ LÀM ĐÚNG
+document.getElementById("unstarCorrectBtn").onclick = () => {
+  let count = 0;
+  QUESTIONS.forEach(q => {
+    if (state.starred[q.id] && state.checked[q.id] && state.answers[q.id] === q.ans) {
+      delete state.starred[q.id];
+      count++;
+    }
+  });
+  if (count === 0) {
+    alert("Chưa có câu đánh dấu sao nào được làm lại đúng.");
+    return;
+  }
+  saveState();
+  renderAll();
+};
+
+// NỘP BÀI & CHẤM ĐIỂM (TỰ ĐỘNG ĐÁNH DẤU SAO CÂU SAI)
+document.getElementById("submitExamBtn").onclick = () => {
+  QUESTIONS.forEach(q => {
+    if (state.answers[q.id] !== undefined) {
+      state.checked[q.id] = true;
+      if (state.answers[q.id] !== q.ans) {
+        state.starred[q.id] = true;
+      }
+    }
+  });
+  state.submitted = true;
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+document.getElementById("goStarBtn").onclick = () => {
+  state.chapter = "all";
+  state.status = "starred";
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+// XÓA TOÀN BỘ BÀI (CÓ XÁC NHẬN)
+document.getElementById("resetAllBtn").onclick = () => {
+  if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ và dấu sao của cả 249 câu không?")) {
+    const t = state.theme;
+    state = { chapter:"all", status:"all", mode:state.mode, search:"", submitted:false, answers:{}, checked:{}, starred:{}, theme:t };
+    saveState();
+    renderAll();
+  }
+};
+
+// KHỞI CHẠY
+loadState();
+renderAll();
+</script>
+</body>
+</html>
